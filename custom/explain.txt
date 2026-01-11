@@ -1,0 +1,1952 @@
+"""
+================================================================================
+COMPLETE PyQt5 UI REFERENCE GUIDE
+================================================================================
+A self-teaching reference file for PyQt5 desktop GUI development.
+Every component, parameter, and concept is explained from scratch.
+
+Author: PyQt5 Framework Engineer
+Purpose: Zero-to-hero PyQt5 learning resource
+Target: Absolute beginners with Python knowledge
+================================================================================
+"""
+
+import sys
+from PyQt5.QtWidgets import (
+    QApplication, QWidget, QPushButton, QLabel, QLineEdit, QTextEdit,
+    QPlainTextEdit, QCheckBox, QRadioButton, QComboBox, QSpinBox,
+    QDoubleSpinBox, QSlider, QVBoxLayout, QHBoxLayout, QGridLayout,
+    QMainWindow, QMenuBar, QToolBar, QStatusBar, QAction, QMessageBox,
+    QFileDialog, QColorDialog, QFontDialog, QInputDialog, QProgressBar,
+    QTabWidget, QSplitter, QGroupBox, QScrollArea, QListWidget, QTableWidget,
+    QTreeWidget, QTreeWidgetItem, QDockWidget, QCalendarWidget, QDateEdit,
+    QTimeEdit, QDateTimeEdit, QDial, QLCDNumber, QFrame, QButtonGroup
+)
+from PyQt5.QtCore import Qt, QSize, pyqtSignal, QObject, QTimer
+from PyQt5.QtGui import QIcon, QPixmap, QFont, QColor, QPalette
+
+
+"""
+================================================================================
+SECTION 1: APPLICATION ROOT - QApplication
+================================================================================
+
+WHY QApplication EXISTS:
+------------------------
+PyQt5 is built on top of Qt, a C++ framework. Qt requires an "event loop" 
+to manage user interactions (clicks, keyboard, mouse movements, timers, etc.).
+
+QApplication is the CORE of any PyQt5 program. It:
+1. Initializes the Qt framework
+2. Creates the event loop (infinite loop waiting for events)
+3. Manages ALL windows and widgets in your application
+4. Handles system-level settings (fonts, colors, screen resolution)
+5. Processes command-line arguments
+6. Ensures proper cleanup when the app closes
+
+WHAT HAPPENS WITHOUT QApplication:
+----------------------------------
+If you try to create widgets without QApplication, Python will CRASH with:
+    "QWidget: Must construct a QApplication before a QWidget"
+
+This is because widgets need the event loop to function.
+
+WHY sys.argv IS PASSED:
+-----------------------
+sys.argv is a list containing command-line arguments.
+
+Example: If you run:
+    python my_app.py --style fusion --geometry 800x600
+
+Then sys.argv = ['my_app.py', '--style', 'fusion', '--geometry', '800x600']
+
+Qt can read these arguments to:
+- Set the application style
+- Configure window geometry
+- Enable debugging modes
+- Set locale/language
+
+WHAT IF YOU DON'T NEED COMMAND-LINE ARGS?
+-----------------------------------------
+You can pass an empty list:
+    app = QApplication([])
+
+But passing sys.argv is STANDARD PRACTICE because it allows flexibility.
+
+HOW TO USE QApplication:
+------------------------
+"""
+
+def example_qapplication():
+    # Step 1: Create the application object
+    # This MUST be the first Qt object you create
+    app = QApplication(sys.argv)
+    
+    # Step 2: Create your main window/widgets
+    window = QWidget()
+    window.setWindowTitle("My First App")
+    window.show()
+    
+    # Step 3: Start the event loop
+    # This line blocks (waits forever) until the window is closed
+    # When you close the window, app.exec_() returns an exit code
+    sys.exit(app.exec_())
+    
+    # Note: sys.exit() ensures the Python interpreter exits cleanly
+    # app.exec_() returns 0 on success, non-zero on error
+
+
+"""
+================================================================================
+SECTION 2: QWidget - THE BASE OF ALL UI ELEMENTS
+================================================================================
+
+WHAT IS QWidget?
+----------------
+QWidget is the BASE CLASS for ALL visible UI elements in PyQt5.
+
+Every button, label, text box, window inherits from QWidget.
+
+QWidget provides core functionality:
+- Position and size (geometry)
+- Visibility (show, hide)
+- Parent-child relationships (memory management)
+- Event handling (mouse clicks, key presses)
+- Painting (drawing on screen)
+
+INHERITANCE HIERARCHY:
+----------------------
+QObject (base of all Qt objects)
+    └── QWidget (base of all UI elements)
+            ├── QPushButton
+            ├── QLabel
+            ├── QLineEdit
+            ├── QMainWindow
+            └── ... (hundreds more)
+
+WHEN TO USE QWidget DIRECTLY:
+------------------------------
+1. As a simple container window
+2. As a custom widget (you inherit from it)
+3. As a parent for manually positioned widgets
+
+WHY QWidget NEEDS NO ARGUMENTS:
+--------------------------------
+When you write:
+    window = QWidget()
+
+You're creating a "top-level" widget (a window). It has no parent.
+
+WHAT HAPPENS IN MEMORY:
+-----------------------
+1. Qt allocates memory for the widget
+2. Initializes default properties (hidden, size 0x0, no parent)
+3. Returns a Python object wrapping the C++ QWidget
+
+WHAT .show() ACTUALLY DOES:
+---------------------------
+Widgets are HIDDEN by default. .show() tells Qt to:
+1. Make the widget visible
+2. Add it to the event loop for rendering
+3. Request the OS to display the window
+
+WHAT .exec_() DOES:
+-------------------
+After calling .show(), you MUST call app.exec_() to start the event loop.
+Without it, the window appears for a microsecond and the program exits.
+"""
+
+def example_qwidget():
+    app = QApplication(sys.argv)
+    
+    # Create a top-level widget (window)
+    window = QWidget()
+    
+    # Set the window title (appears in title bar)
+    window.setWindowTitle("Understanding QWidget")
+    
+    # Set window size
+    window.resize(400, 300)  # width=400, height=300
+    
+    # Make the window visible
+    window.show()
+    
+    sys.exit(app.exec_())
+
+
+"""
+================================================================================
+SECTION 3: WINDOW GEOMETRY & POSITION
+================================================================================
+
+COORDINATE SYSTEM:
+------------------
+Qt uses a standard 2D coordinate system:
+- Origin (0, 0) is the TOP-LEFT corner of the screen
+- X increases to the RIGHT
+- Y increases DOWNWARD
+
+Example:
+    (0, 0) -----> X (1920 on Full HD monitor)
+      |
+      |
+      v
+      Y (1080 on Full HD monitor)
+
+setGeometry() METHOD:
+---------------------
+window.setGeometry(x, y, width, height)
+
+PARAMETERS EXPLAINED:
+---------------------
+x      = Horizontal position of top-left corner (pixels from left edge)
+y      = Vertical position of top-left corner (pixels from top edge)
+width  = Window width in pixels
+height = Window height in pixels
+
+EXAMPLE BREAKDOWN:
+------------------
+window.setGeometry(200, 200, 400, 300)
+
+200 (x)    = Position window 200 pixels from the LEFT edge of the screen
+             WHY 200? Centers the window on a typical 1920px wide screen
+             (1920/2 - 400/2 = 760, but 200 gives left-side placement)
+
+200 (y)    = Position window 200 pixels from the TOP of the screen
+             WHY 200? Leaves space for menu bars, taskbars
+             Common values: 100-300 for comfortable viewing
+
+400 (width) = Window is 400 pixels wide
+              WHY 400? Good for small apps, forms, dialogs
+              Typical widths: 300-600 (small), 800-1200 (medium), 1920+ (full)
+
+300 (height) = Window is 300 pixels tall
+               WHY 300? Matches 4:3 aspect ratio (400x300)
+               Typical heights: 200-400 (small), 600-800 (medium)
+
+WHAT CHANGES ON DIFFERENT SCREENS:
+-----------------------------------
+1. On a 1920x1080 screen: Window appears at (200, 200)
+2. On a 3840x2160 screen (4K): Same position, but appears smaller relative to screen
+3. On a 1366x768 screen (laptop): Window may be near the edge
+
+BETTER PRACTICE - CENTERING:
+----------------------------
+Instead of hardcoding position, center the window:
+"""
+
+def example_geometry():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    # Method 1: Hardcoded position
+    window.setGeometry(200, 200, 400, 300)
+    
+    # Method 2: Center on screen
+    screen_geometry = app.desktop().screenGeometry()  # Get screen size
+    x = (screen_geometry.width() - 400) // 2  # Center horizontally
+    y = (screen_geometry.height() - 300) // 2  # Center vertically
+    window.setGeometry(x, y, 400, 300)
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+================================================================================
+SECTION 7: LABELS & DISPLAY (QLabel)
+================================================================================
+
+WHAT IS QLabel?
+---------------
+A widget for displaying text or images (non-interactive)
+
+WHY IT EXISTS:
+--------------
+To show information to the user without allowing editing.
+
+WHEN TO USE:
+------------
+- Form labels ("Name:", "Email:")
+- Status messages
+- Displaying images
+- Instructions
+
+CONSTRUCTOR:
+------------
+QLabel(parent)
+QLabel(text, parent)
+
+IMPORTANT METHODS:
+------------------
+"""
+
+def example_qlabel():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    window.setGeometry(300, 300, 400, 300)
+    
+    # --- TEXT LABELS ---
+    
+    label1 = QLabel("This is a label", window)
+    label1.move(50, 50)
+    
+    # 1. setText() - Change text
+    label1.setText("Updated text")
+    
+    # 2. text() - Get current text
+    current_text = label1.text()
+    
+    # 3. setAlignment() - Align text
+    label1.setAlignment(Qt.AlignCenter)  # Center horizontally and vertically
+    # Options: Qt.AlignLeft, Qt.AlignRight, Qt.AlignTop, Qt.AlignBottom
+    # Combine: Qt.AlignCenter | Qt.AlignTop
+    
+    # 4. setWordWrap() - Enable word wrapping for long text
+    label1.setWordWrap(True)  # Text wraps to next line
+    
+    # 5. setStyleSheet() - Style the label
+    label1.setStyleSheet("color: blue; font-size: 16px; font-weight: bold;")
+    
+    # --- IMAGE LABELS ---
+    
+    label2 = QLabel(window)
+    label2.move(50, 100)
+    
+    # 6. setPixmap() - Display an image
+    pixmap = QPixmap("image.png")
+    label2.setPixmap(pixmap)
+    
+    # 7. setScaledContents() - Auto-scale image to label size
+    label2.setScaledContents(True)  # Image scales with label
+    label2.resize(200, 150)
+    
+    # --- RICH TEXT LABELS ---
+    
+    label3 = QLabel(window)
+    label3.move(50, 260)
+    
+    # 8. setText() with HTML
+    label3.setText("<b>Bold</b> and <i>italic</i> text")
+    label3.setTextFormat(Qt.RichText)  # Enable HTML rendering
+    # Options: Qt.PlainText, Qt.RichText, Qt.AutoText (default)
+    
+    # 9. setOpenExternalLinks() - Make links clickable
+    label3.setText('<a href="https://www.qt.io">Visit Qt</a>')
+    label3.setOpenExternalLinks(True)  # Clicking opens browser
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+================================================================================
+SECTION 8: LAYOUT SYSTEM (VERY IMPORTANT)
+================================================================================
+
+WHY LAYOUTS EXIST:
+------------------
+Problem: Using setGeometry() to position widgets is:
+1. Tedious (calculate every position manually)
+2. Breaks on window resize (widgets don't adjust)
+3. Not responsive (different screen sizes break layout)
+
+Solution: Layouts automatically arrange widgets and handle resizing.
+
+GOLDEN RULE:
+------------
+NEVER mix setGeometry() with layouts in the same parent widget.
+Either use layouts OR manual positioning, not both.
+
+────────────────────────────────────────────────────────────────────────────
+8.1: QVBoxLayout - VERTICAL LAYOUT
+────────────────────────────────────────────────────────────────────────────
+
+WHAT IT DOES:
+-------------
+Arranges widgets vertically (top to bottom) in a column.
+
+WHEN TO USE:
+------------
+- Forms (labels and inputs stacked)
+- Vertical menus
+- Stacked buttons
+
+HOW IT WORKS:
+-------------
+"""
+
+def example_qvboxlayout():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    window.setWindowTitle("Vertical Layout")
+    window.setGeometry(300, 300, 300, 200)
+    
+    # Step 1: Create the layout
+    layout = QVBoxLayout()
+    
+    # Step 2: Add widgets to the layout
+    layout.addWidget(QPushButton("Button 1"))
+    layout.addWidget(QPushButton("Button 2"))
+    layout.addWidget(QPushButton("Button 3"))
+    
+    # Step 3: Set the layout on the window
+    window.setLayout(layout)
+    # WHY? This tells the window to use this layout for positioning children
+    
+    # Now the buttons are automatically stacked vertically
+    # Resizing the window resizes the buttons proportionally
+    
+    # --- SPACING & MARGINS ---
+    
+    # setSpacing() - Space between widgets (in pixels)
+    layout.setSpacing(10)  # 10 pixels between each button
+    # WHY? To create visual separation
+    
+    # setContentsMargins() - Space around the edges
+    layout.setContentsMargins(20, 20, 20, 20)  # left, top, right, bottom
+    # WHY? To add padding around the layout
+    
+    # --- STRETCH FACTORS ---
+    
+    # addStretch() - Add expandable empty space
+    layout.addStretch()  # Adds flexible space at the end
+    # WHY? To push widgets to the top (remaining space expands)
+    
+    # addWidget with stretch
+    layout.addWidget(QPushButton("Button 4"), stretch=2)
+    # WHY stretch=2? This button gets TWICE as much space as others
+    # Stretch factor determines how much extra space a widget gets
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+8.2: QHBoxLayout - HORIZONTAL LAYOUT
+────────────────────────────────────────────────────────────────────────────
+
+WHAT IT DOES:
+-------------
+Arranges widgets horizontally (left to right) in a row.
+
+WHEN TO USE:
+------------
+- Toolbar buttons
+- OK/Cancel button pairs
+- Horizontal navigation
+
+METHODS:
+--------
+Same as QVBoxLayout (addWidget, setSpacing, addStretch, etc.)
+"""
+
+def example_qhboxlayout():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    layout = QHBoxLayout()
+    layout.addWidget(QPushButton("Left"))
+    layout.addWidget(QPushButton("Center"))
+    layout.addWidget(QPushButton("Right"))
+    
+    window.setLayout(layout)
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+8.3: QGridLayout - GRID LAYOUT
+────────────────────────────────────────────────────────────────────────────
+
+WHAT IT DOES:
+-------------
+Arranges widgets in a grid (rows and columns, like a table)
+
+WHEN TO USE:
+------------
+- Calculator layouts
+- Forms with multiple columns
+- Image galleries
+
+HOW IT WORKS:
+-------------
+addWidget(widget, row, column, rowspan, colspan)
+
+row: Row index (0-based)
+column: Column index (0-based)
+rowspan: How many rows the widget spans (default 1)
+colspan: How many columns the widget spans (default 1)
+"""
+
+def example_qgridlayout():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    layout = QGridLayout()
+    
+    # Add widgets to specific grid positions
+    layout.addWidget(QLabel("Name:"), 0, 0)      # Row 0, Column 0
+    layout.addWidget(QLineEdit(), 0, 1)          # Row 0, Column 1
+    
+    layout.addWidget(QLabel("Email:"), 1, 0)     # Row 1, Column 0
+    layout.addWidget(QLineEdit(), 1, 1)          # Row 1, Column 1
+    
+    layout.addWidget(QPushButton("Submit"), 2, 0, 1, 2)  # Row 2, spans 2 columns
+    # WHY colspan=2? The button stretches across both columns
+    
+    # --- SPACING & ALIGNMENT ---
+    
+    # setSpacing() - Space between cells
+    layout.setSpacing(10)
+    
+    # setRowStretch() - Make a row expandable
+    layout.setRowStretch(2, 1)  # Row 2 expands to fill space
+    
+    # setColumnStretch() - Make a column expandable
+    layout.setColumnStretch(1, 1)  # Column 1 expands
+    
+    window.setLayout(layout)
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+8.4: NESTED LAYOUTS
+────────────────────────────────────────────────────────────────────────────
+
+WHAT IT IS:
+-----------
+Layouts can contain other layouts (recursion)
+
+WHY NEST LAYOUTS:
+-----------------
+To create complex UIs (e.g., vertical main layout with horizontal sublayouts)
+
+EXAMPLE:
+--------
+"""
+
+def example_nested_layouts():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    # Main vertical layout
+    main_layout = QVBoxLayout()
+    
+    # Top horizontal layout (for buttons)
+    top_layout = QHBoxLayout()
+    top_layout.addWidget(QPushButton("Button 1"))
+    top_layout.addWidget(QPushButton("Button 2"))
+    
+    # Add the horizontal layout to the main vertical layout
+    main_layout.addLayout(top_layout)  # NOT addWidget!
+    # WHY addLayout? Because top_layout is a layout, not a widget
+    
+    # Add a text edit below the buttons
+    main_layout.addWidget(QTextEdit())
+    
+    window.setLayout(main_layout)
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+================================================================================
+SECTION 9: MENUS, TOOLBARS & STATUS BAR
+================================================================================
+
+WHY QMAINWINDOW?
+----------------
+QMainWindow is a special widget designed for applications with:
+- Menu bar (File, Edit, Help)
+- Toolbars (icon buttons)
+- Status bar (bottom messages)
+- Central widget (main content area)
+- Dock widgets (side panels)
+
+WHEN TO USE:
+------------
+- Traditional desktop applications (Word, Photoshop, IDEs)
+- NOT for simple dialogs or utilities
+
+WHEN TO USE QWidget INSTEAD:
+----------------------------
+- Simple forms
+- Dialogs
+- Custom windows
+
+────────────────────────────────────────────────────────────────────────────
+9.1: QMenuBar - TOP MENU
+────────────────────────────────────────────────────────────────────────────
+"""
+
+def example_qmainwindow():
+    app = QApplication(sys.argv)
+    
+    # Create a QMainWindow (not QWidget!)
+    window = QMainWindow()
+    window.setWindowTitle("Menu Example")
+    window.setGeometry(300, 300, 600, 400)
+    
+    # --- MENU BAR ---
+    
+    # Step 1: Get the menu bar (automatically created by QMainWindow)
+    menu_bar = window.menuBar()
+    
+    # Step 2: Create menus
+    file_menu = menu_bar.addMenu("File")  # Creates a "File" menu
+    edit_menu = menu_bar.addMenu("Edit")
+    help_menu = menu_bar.addMenu("Help")
+    
+    # Step 3: Create actions (menu items)
+    # QAction represents a command (menu item, toolbar button)
+    
+    new_action = QAction("New", window)
+    new_action.setShortcut("Ctrl+N")  # Keyboard shortcut
+    new_action.setStatusTip("Create a new file")  # Status bar hint
+    new_action.setIcon(QIcon("new.png"))  # Icon (optional)
+    new_action.triggered.connect(lambda: print("New file"))  # Action handler
+    # triggered is a signal emitted when the action is activated
+    
+    open_action = QAction("Open", window)
+    open_action.setShortcut("Ctrl+O")
+    open_action.triggered.connect(lambda: print("Open file"))
+    
+    # Step 4: Add actions to menus
+    file_menu.addAction(new_action)
+    file_menu.addAction(open_action)
+    
+    # Add a separator (horizontal line)
+    file_menu.addSeparator()
+    
+    exit_action = QAction("Exit", window)
+    exit_action.setShortcut("Ctrl+Q")
+    exit_action.triggered.connect(app.quit)  # Close the application
+    file_menu.addAction(exit_action)
+    
+    # --- TOOLBAR ---
+    
+    # Step 1: Create a toolbar
+    toolbar = window.addToolBar("Main Toolbar")  # Adds a toolbar with title
+    
+    # Step 2: Add actions to the toolbar (same actions as menu)
+    toolbar.addAction(new_action)  # Reuse the same QAction
+    toolbar.addAction(open_action)
+    
+    # Add a separator in the toolbar
+    toolbar.addSeparator()
+    
+    # Add a widget to the toolbar (e.g., a search box)
+    search_box = QLineEdit()
+    search_box.setPlaceholderText("Search...")
+    toolbar.addWidget(search_box)
+    
+    # --- STATUS BAR ---
+    
+    # Step 1: Get the status bar (automatically created by QMainWindow)
+    status_bar = window.statusBar()
+    
+    # Step 2: Show a message
+    status_bar.showMessage("Ready", 3000)  # "Ready" for 3000ms (3 seconds)
+    # WHY timeout? To auto-clear the message after a delay
+    
+    # Permanent message (stays until cleared)
+    status_bar.showMessage("Connected")  # No timeout = permanent
+    
+    # --- CENTRAL WIDGET ---
+    
+    # QMainWindow requires a central widget (main content area)
+    central_widget = QTextEdit()
+    window.setCentralWidget(central_widget)
+    # WHY? QMainWindow's layout system requires a central widget
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+================================================================================
+SECTION 10: SIGNALS & EVENTS
+================================================================================
+
+WHAT ARE SIGNALS?
+-----------------
+Signals are Qt's way of communication between objects.
+
+WHY SIGNALS EXIST:
+------------------
+Problem: How does a button tell your code it was clicked?
+Solution: The button emits a "signal" (an event notification)
+
+ANALOGY:
+--------
+Think of signals like a doorbell:
+- Button press = ringing the doorbell (emitting a signal)
+- Your code = responding to the ring (handling the signal)
+
+HOW .connect() WORKS INTERNALLY:
+--------------------------------
+When you write:
+    button.clicked.connect(my_function)
+
+Qt does this:
+1. Registers my_function as a "slot" (listener)
+2. When the button is clicked, Qt calls all registered slots
+3. Slots are called in the order they were connected
+
+YOU CAN CONNECT MULTIPLE FUNCTIONS:
+------------------------------------
+"""
+
+def example_signals():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    button = QPushButton("Click Me", window)
+    button.move(50, 50)
+    
+    # Connect multiple functions to the same signal
+    button.clicked.connect(lambda: print("First handler"))
+    button.clicked.connect(lambda: print("Second handler"))
+    button.clicked.connect(lambda: print("Third handler"))
+    # When clicked, all three print statements execute
+    
+    # --- COMMON SIGNALS ---
+    
+    # 1. QPushButton.clicked - No parameters
+    button.clicked.connect(lambda: print("Clicked"))
+    
+    # 2. QLineEdit.textChanged - Passes the new text (str)
+    line_edit = QLineEdit(window)
+    line_edit.textChanged.connect(lambda text: print(f"Text: {text}"))
+    
+    # 3. QCheckBox.stateChanged - Passes the state (int: 0 or 2)
+    checkbox = QCheckBox("Check me", window)
+    checkbox.stateChanged.connect(lambda state: print(f"State: {state}"))
+    
+    # 4. QSpinBox.valueChanged - Passes the new value (int)
+    spinbox = QSpinBox(window)
+    spinbox.valueChanged.connect(lambda value: print(f"Value: {value}"))
+    
+    # 5. QComboBox.currentIndexChanged - Passes the index (int)
+    combo = QComboBox(window)
+    combo.currentIndexChanged.connect(lambda idx: print(f"Index: {idx}"))
+    
+    # --- CUSTOM SIGNALS ---
+    
+    # You can create your own signals using pyqtSignal
+    
+    class MyObject(QObject):  # Must inherit from QObject
+        # Define a signal that passes a string
+        my_signal = pyqtSignal(str)
+    
+    obj = MyObject()
+    obj.my_signal.connect(lambda msg: print(f"Signal: {msg}"))
+    
+    # Emit the signal
+    obj.my_signal.emit("Hello, World!")  # Prints "Signal: Hello, World!"
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+================================================================================
+SECTION 11: PARENT-CHILD MEMORY SYSTEM
+================================================================================
+
+WHY PARENT IS PASSED:
+---------------------
+Qt uses a parent-child ownership system for automatic memory management.
+
+HOW IT WORKS:
+-------------
+When you write:
+    button = QPushButton("Click", parent=window)
+
+Qt does this:
+1. Sets 'window' as the parent of 'button'
+2. Adds 'button' to window's list of children
+3. When 'window' is deleted, Qt automatically deletes 'button'
+
+BENEFITS:
+---------
+1. NO MEMORY LEAKS - Children are auto-deleted with parent
+2. NO MANUAL CLEANUP - No need to call delete or del
+3. ORGANIZED CODE - Parent-child hierarchy reflects UI structure
+
+WHAT HAPPENS IF PARENT IS None:
+--------------------------------
+1. Widget becomes a TOP-LEVEL window (floats independently)
+2. YOU must manually manage its memory
+3. Risk of memory leaks if you forget to delete it
+
+EXAMPLE:
+--------
+"""
+
+def example_parent_child():
+    app = QApplication(sys.argv)
+    
+    # Create a parent window
+    window = QWidget()
+    
+    # Create children WITH parent
+    button1 = QPushButton("Button 1", parent=window)
+    button2 = QPushButton("Button 2", parent=window)
+    label = QLabel("Label", parent=window)
+    
+    # When you close 'window', Qt automatically deletes:
+    # - button1
+    # - button2
+    # - label
+    
+    # NO memory leaks!
+    
+    # --- ORPHAN WIDGET (no parent) ---
+    
+    orphan = QPushButton("Orphan")  # No parent!
+    orphan.show()  # Becomes a separate window
+    # WARNING: You must manually delete 'orphan' to avoid memory leaks
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+PARENT-CHILD HIERARCHY EXAMPLE:
+--------------------------------
+
+QApplication (root)
+    └── MainWindow (QMainWindow)
+            ├── MenuBar (QMenuBar)
+            │       ├── File Menu (QMenu)
+            │       └── Edit Menu (QMenu)
+            ├── Toolbar (QToolBar)
+            ├── Central Widget (QTextEdit)
+            └── Status Bar (QStatusBar)
+
+When MainWindow is deleted, ALL children are automatically deleted.
+"""
+
+
+"""
+================================================================================
+SECTION 12: COMMON MISTAKES & RULES
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────
+MISTAKE 1: UI FREEZING
+────────────────────────────────────────────────────────────────────────────
+
+SYMPTOM:
+--------
+The window freezes and becomes unresponsive during long operations.
+
+CAUSE:
+------
+Qt's event loop runs in a SINGLE THREAD. If you do a long task (e.g., 
+downloading a file, processing data) in the main thread, the UI freezes 
+because Qt can't process click/paint events.
+
+EXAMPLE OF FREEZING CODE:
+-------------------------
+"""
+
+def bad_code_freezing():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    button = QPushButton("Process", window)
+    
+    def long_task():
+        # This blocks the UI thread for 10 seconds!
+        import time
+        time.sleep(10)  # FREEZES the UI
+        print("Done")
+    
+    button.clicked.connect(long_task)
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+SOLUTION 1: Use QTimer for periodic updates
+SOLUTION 2: Use QThread for background tasks
+SOLUTION 3: Use processEvents() to manually process events (not recommended)
+
+CORRECT CODE (using QTimer):
+---------------------------
+"""
+
+def good_code_no_freeze():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    button = QPushButton("Process", window)
+    
+    counter = 0
+    
+    def update():
+        nonlocal counter
+        counter += 1
+        print(f"Step {counter}")
+        if counter >= 10:
+            timer.stop()
+    
+    # QTimer runs a function repeatedly without blocking
+    timer = QTimer()
+    timer.timeout.connect(update)  # Call update() on each timeout
+    
+    def start_process():
+        timer.start(1000)  # Call update() every 1000ms (1 second)
+    
+    button.clicked.connect(start_process)
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+MISTAKE 2: MIXING setGeometry() WITH LAYOUTS
+────────────────────────────────────────────────────────────────────────────
+
+SYMPTOM:
+--------
+Widgets disappear or overlap incorrectly.
+
+CAUSE:
+------
+Layouts override manual positioning. If you use both:
+    widget.move(100, 100)  # Manual positioning
+    layout.addWidget(widget)  # Layout positioning
+
+The layout wins, and your move() call is ignored.
+
+RULE:
+-----
+NEVER mix layouts and manual positioning on the same parent.
+Choose ONE approach:
+- Use layouts (recommended for responsive UIs)
+- Use setGeometry()/move() (for fixed, pixel-perfect UIs)
+
+BAD CODE:
+---------
+"""
+
+def bad_code_mixed():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    layout = QVBoxLayout()
+    window.setLayout(layout)
+    
+    button = QPushButton("Button", window)
+    button.move(100, 100)  # This is IGNORED because layout controls position
+    layout.addWidget(button)  # Layout overrides move()
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+MISTAKE 3: WIDGETS DISAPPEARING
+────────────────────────────────────────────────────────────────────────────
+
+SYMPTOM:
+--------
+Widgets don't appear in the window.
+
+COMMON CAUSES:
+--------------
+
+CAUSE 1: Forgot to set parent
+"""
+
+def cause1():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    button = QPushButton("Button")  # NO PARENT!
+    # This button is a separate window, not part of 'window'
+    
+    window.show()
+    # Button is not visible because it's not a child of window
+    sys.exit(app.exec_())
+
+
+"""
+FIX: Add parent
+    button = QPushButton("Button", parent=window)
+
+────────────────────────────────────────────────────────────────────────────
+
+CAUSE 2: Forgot to call .show()
+"""
+
+def cause2():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    # Forgot to call window.show()!
+    sys.exit(app.exec_())
+
+
+"""
+FIX: Call window.show() before app.exec_()
+
+────────────────────────────────────────────────────────────────────────────
+
+CAUSE 3: Widget positioned outside visible area
+"""
+
+def cause3():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    window.resize(300, 200)
+    
+    button = QPushButton("Button", window)
+    button.move(500, 500)  # Positioned outside the 300x200 window!
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+FIX: Position within the window bounds
+    button.move(50, 50)
+
+────────────────────────────────────────────────────────────────────────────
+
+CAUSE 4: Forgot to set central widget in QMainWindow
+"""
+
+def cause4():
+    app = QApplication(sys.argv)
+    window = QMainWindow()
+    
+    button = QPushButton("Button", window)  # This won't appear!
+    # QMainWindow requires setCentralWidget()
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+FIX: Set central widget
+    window.setCentralWidget(button)
+
+────────────────────────────────────────────────────────────────────────────
+MISTAKE 4: FORGETTING app.exec_()
+────────────────────────────────────────────────────────────────────────────
+
+SYMPTOM:
+--------
+Window appears for a split second and disappears.
+
+CAUSE:
+------
+You called window.show() but forgot app.exec_() to start the event loop.
+
+BAD CODE:
+---------
+"""
+
+def bad_code_no_exec():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    window.show()
+    # Program exits immediately because event loop never starts
+
+
+"""
+FIX:
+----
+    sys.exit(app.exec_())
+
+────────────────────────────────────────────────────────────────────────────
+MISTAKE 5: INCORRECT SIGNAL CONNECTIONS
+────────────────────────────────────────────────────────────────────────────
+
+BAD CODE:
+---------
+"""
+
+def bad_code_signals():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    button = QPushButton("Click", window)
+    
+    # WRONG: Calling the function immediately
+    button.clicked.connect(print("Clicked"))  # Executes NOW, not on click!
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+FIX: Pass the function reference (without parentheses)
+    button.clicked.connect(lambda: print("Clicked"))
+
+OR define a separate function:
+    def on_click():
+        print("Clicked")
+    
+    button.clicked.connect(on_click)
+
+
+================================================================================
+SECTION 13: ADDITIONAL WIDGETS (BONUS)
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────
+13.1: QProgressBar - PROGRESS INDICATOR
+────────────────────────────────────────────────────────────────────────────
+"""
+
+def example_qprogressbar():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    progress = QProgressBar(window)
+    progress.move(50, 50)
+    progress.resize(300, 30)
+    
+    # Set range
+    progress.setRange(0, 100)  # 0% to 100%
+    
+    # Set current value
+    progress.setValue(50)  # 50%
+    
+    # Indeterminate progress (unknown duration)
+    progress.setRange(0, 0)  # Animated progress bar
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+13.2: QTabWidget - TABBED INTERFACE
+────────────────────────────────────────────────────────────────────────────
+"""
+
+def example_qtabwidget():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    tabs = QTabWidget(window)
+    tabs.resize(400, 300)
+    
+    # Create tab pages
+    tab1 = QWidget()
+    tab2 = QWidget()
+    
+    # Add tabs
+    tabs.addTab(tab1, "Tab 1")  # (widget, title)
+    tabs.addTab(tab2, "Tab 2")
+    
+    # Add content to tabs
+    label1 = QLabel("Content of Tab 1", tab1)
+    label2 = QLabel("Content of Tab 2", tab2)
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+13.3: QMessageBox - DIALOG BOXES
+────────────────────────────────────────────────────────────────────────────
+"""
+
+def example_qmessagebox():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    button = QPushButton("Show Dialog", window)
+    button.move(50, 50)
+    
+    def show_dialog():
+        # Information dialog
+        QMessageBox.information(window, "Title", "This is an info message")
+        
+        # Warning dialog
+        QMessageBox.warning(window, "Warning", "This is a warning")
+        
+        # Error dialog
+        QMessageBox.critical(window, "Error", "This is an error")
+        
+        # Question dialog with Yes/No buttons
+        reply = QMessageBox.question(window, "Question", "Do you want to continue?",
+                                     QMessageBox.Yes | QMessageBox.No)
+        
+        if reply == QMessageBox.Yes:
+            print("User clicked Yes")
+        else:
+            print("User clicked No")
+    
+    button.clicked.connect(show_dialog)
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+13.4: QFileDialog - FILE PICKER
+────────────────────────────────────────────────────────────────────────────
+"""
+
+def example_qfiledialog():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    button = QPushButton("Open File", window)
+    button.move(50, 50)
+    
+    def open_file():
+        # Open file dialog
+        filename, _ = QFileDialog.getOpenFileName(window, "Open File", "",
+                                                   "All Files (*);;Python Files (*.py)")
+        
+        if filename:
+            print(f"Selected file: {filename}")
+        
+        # Save file dialog
+        filename, _ = QFileDialog.getSaveFileName(window, "Save File", "",
+                                                   "Text Files (*.txt)")
+        
+        if filename:
+            print(f"Save to: {filename}")
+        
+        # Select directory
+        directory = QFileDialog.getExistingDirectory(window, "Select Directory")
+        
+        if directory:
+            print(f"Selected directory: {directory}")
+    
+    button.clicked.connect(open_file)
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+================================================================================
+FINAL SUMMARY & INTERVIEW TIPS
+================================================================================
+
+KEY CONCEPTS TO REMEMBER:
+-------------------------
+
+1. QApplication is MANDATORY - Creates event loop
+2. QWidget is the BASE CLASS for all UI elements
+3. Parent-child system manages memory automatically
+4. Signals & slots enable communication between objects
+5. Layouts handle automatic widget positioning
+6. QMainWindow is for complex
+
+
+"""
+================================================================================
+SECTION 4: QPushButton - CLICKABLE BUTTONS
+================================================================================
+
+WHAT IS QPushButton?
+--------------------
+A clickable button widget. The most common interactive element in GUIs.
+
+WHY IT EXISTS:
+--------------
+To trigger actions when clicked (submit forms, open dialogs, etc.)
+
+CONSTRUCTOR SIGNATURE:
+----------------------
+QPushButton(text, parent)
+
+PARAMETERS EXPLAINED:
+---------------------
+text (str):   The label displayed on the button
+              WHY string? Buttons need readable labels
+              Examples: "OK", "Cancel", "Submit", "Open File"
+
+parent (QWidget): The widget that "owns" this button
+                  WHY required? For memory management (explained in Section 11)
+                  CAN BE None: If the button is a top-level window (rare)
+
+WHAT HAPPENS IF PARENT IS None:
+--------------------------------
+1. Button becomes a top-level window (floats separately)
+2. YOU must manually delete the button to avoid memory leaks
+3. Button won't be positioned by parent's layout
+
+BEST PRACTICE: Always pass a parent.
+
+IMPORTANT METHODS:
+------------------
+"""
+
+def example_qpushbutton():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    window.setGeometry(300, 300, 300, 200)
+    
+    # Create a button with text "Click Me" and parent=window
+    button = QPushButton("Click Me", window)
+    
+    # Position the button (x=100, y=80 relative to parent window)
+    button.move(100, 80)
+    
+    # --- IMPORTANT METHODS ---
+    
+    # 1. setText() - Change button text
+    button.setText("Submit Form")  # Updates the label
+    
+    # 2. setEnabled() - Enable/disable the button
+    button.setEnabled(True)   # Clickable (default)
+    button.setEnabled(False)  # Grayed out, not clickable
+    button.setEnabled(True)   # Re-enable
+    
+    # 3. clicked.connect() - Connect to a function
+    # WHY? To perform an action when the button is clicked
+    # clicked is a SIGNAL (explained in Section 10)
+    
+    def on_button_click():
+        print("Button was clicked!")
+        button.setText("Clicked!")
+    
+    button.clicked.connect(on_button_click)
+    # When button is clicked, Qt automatically calls on_button_click()
+    
+    # 4. setFixedSize() - Set exact size
+    button.setFixedSize(120, 40)  # width=120, height=40
+    # WHY? Prevents the button from resizing
+    
+    # 5. setToolTip() - Hover text
+    button.setToolTip("This is a tooltip")  # Shows on mouse hover
+    
+    # 6. setStyleSheet() - Apply CSS-like styling
+    button.setStyleSheet("background-color: blue; color: white;")
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+================================================================================
+SECTION 5: INPUT WIDGETS (COMPLETE)
+================================================================================
+
+PyQt5 provides multiple input widgets. Each has a specific purpose.
+
+────────────────────────────────────────────────────────────────────────────
+5.1: QLineEdit - SINGLE-LINE TEXT INPUT
+────────────────────────────────────────────────────────────────────────────
+
+WHY IT EXISTS:
+--------------
+For single-line text entry (names, emails, passwords, URLs)
+
+WHEN TO USE:
+------------
+- Username/password fields
+- Search bars
+- Single-line data entry (age, phone number)
+
+WHEN NOT TO USE:
+----------------
+- Multi-line text (use QTextEdit)
+- Formatted text (use QTextEdit)
+
+CONSTRUCTOR:
+------------
+QLineEdit(parent)
+QLineEdit(initial_text, parent)
+
+IMPORTANT METHODS:
+------------------
+"""
+
+def example_qlineedit():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    window.setGeometry(300, 300, 400, 300)
+    
+    # Create a QLineEdit
+    line_edit = QLineEdit(window)
+    line_edit.move(50, 50)
+    line_edit.resize(300, 30)
+    
+    # --- METHODS ---
+    
+    # 1. setText() - Set the text
+    line_edit.setText("Enter your name")
+    
+    # 2. text() - Get the current text
+    current_text = line_edit.text()  # Returns a string
+    
+    # 3. setPlaceholderText() - Hint text (disappears when user types)
+    line_edit.setPlaceholderText("Type here...")
+    
+    # 4. setEchoMode() - Password masking
+    line_edit.setEchoMode(QLineEdit.Normal)    # Default: show text
+    line_edit.setEchoMode(QLineEdit.Password)  # Show dots (•••)
+    line_edit.setEchoMode(QLineEdit.NoEcho)    # Show nothing
+    
+    # 5. setMaxLength() - Limit character count
+    line_edit.setMaxLength(20)  # User can type max 20 characters
+    
+    # 6. setReadOnly() - Make it non-editable
+    line_edit.setReadOnly(False)  # Editable (default)
+    line_edit.setReadOnly(True)   # Read-only (display-only)
+    
+    # --- SIGNALS ---
+    
+    # textChanged - Emitted every time text changes
+    line_edit.textChanged.connect(lambda: print(f"Text: {line_edit.text()}"))
+    
+    # returnPressed - Emitted when Enter key is pressed
+    line_edit.returnPressed.connect(lambda: print("Enter pressed!"))
+    
+    # editingFinished - Emitted when editing is done (Enter or lost focus)
+    line_edit.editingFinished.connect(lambda: print("Editing finished"))
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+5.2: QTextEdit - MULTI-LINE RICH TEXT EDITOR
+────────────────────────────────────────────────────────────────────────────
+
+WHY IT EXISTS:
+--------------
+For multi-line text with formatting (bold, italic, colors, fonts)
+
+WHEN TO USE:
+------------
+- Notes/comments sections
+- Rich text editors (like Word)
+- Displaying formatted output
+
+WHEN NOT TO USE:
+----------------
+- Single-line input (use QLineEdit)
+- Plain text only (use QPlainTextEdit - it's faster)
+
+CONSTRUCTOR:
+------------
+QTextEdit(parent)
+QTextEdit(initial_text, parent)
+
+IMPORTANT METHODS:
+------------------
+"""
+
+def example_qtextedit():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    text_edit = QTextEdit(window)
+    text_edit.move(10, 10)
+    text_edit.resize(380, 280)
+    
+    # --- METHODS ---
+    
+    # 1. setPlainText() - Set plain text (no formatting)
+    text_edit.setPlainText("This is plain text")
+    
+    # 2. setHtml() - Set HTML-formatted text
+    text_edit.setHtml("<h1>Title</h1><p>This is <b>bold</b></p>")
+    
+    # 3. toPlainText() - Get text without formatting
+    plain = text_edit.toPlainText()
+    
+    # 4. toHtml() - Get HTML-formatted text
+    html = text_edit.toHtml()
+    
+    # 5. setReadOnly() - Make non-editable
+    text_edit.setReadOnly(False)
+    
+    # 6. append() - Add text to the end
+    text_edit.append("New line of text")
+    
+    # 7. clear() - Clear all text
+    text_edit.clear()
+    
+    # --- SIGNALS ---
+    
+    # textChanged - Emitted when text changes
+    text_edit.textChanged.connect(lambda: print("Text changed"))
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+5.3: QPlainTextEdit - MULTI-LINE PLAIN TEXT EDITOR
+────────────────────────────────────────────────────────────────────────────
+
+WHY IT EXISTS:
+--------------
+For multi-line plain text without formatting (faster than QTextEdit)
+
+WHEN TO USE:
+------------
+- Code editors
+- Log viewers
+- Plain text notes
+
+WHY NOT QTextEdit?
+------------------
+QTextEdit handles rich text formatting, which has overhead.
+QPlainTextEdit is optimized for plain text (2-3x faster for large files).
+
+METHODS:
+--------
+Same as QTextEdit, but:
+- No setHtml() (plain text only)
+- No toHtml() (use toPlainText())
+"""
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+5.4: QCheckBox - ON/OFF TOGGLE
+────────────────────────────────────────────────────────────────────────────
+
+WHY IT EXISTS:
+--------------
+For binary choices (yes/no, on/off, true/false)
+
+WHEN TO USE:
+------------
+- "I agree to terms" checkboxes
+- Feature toggles (Enable dark mode, Show notifications)
+- Multi-select options
+
+CONSTRUCTOR:
+------------
+QCheckBox(text, parent)
+
+IMPORTANT METHODS:
+------------------
+"""
+
+def example_qcheckbox():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    checkbox = QCheckBox("I agree to the terms", window)
+    checkbox.move(50, 50)
+    
+    # --- METHODS ---
+    
+    # 1. isChecked() - Returns True if checked, False otherwise
+    is_agreed = checkbox.isChecked()  # bool
+    
+    # 2. setChecked() - Set the state programmatically
+    checkbox.setChecked(True)   # Check the box
+    checkbox.setChecked(False)  # Uncheck the box
+    
+    # 3. setTristate() - Enable 3-state mode (unchecked, checked, partially checked)
+    checkbox.setTristate(True)
+    # States: Qt.Unchecked, Qt.PartiallyChecked, Qt.Checked
+    
+    # 4. checkState() - Get the current state (for tristate checkboxes)
+    state = checkbox.checkState()  # Returns Qt.Unchecked, Qt.PartiallyChecked, or Qt.Checked
+    
+    # --- SIGNALS ---
+    
+    # stateChanged - Emitted when state changes (passes int: 0=unchecked, 2=checked)
+    checkbox.stateChanged.connect(lambda state: print(f"State: {state}"))
+    
+    # toggled - Emitted when toggled (passes bool)
+    checkbox.toggled.connect(lambda checked: print(f"Checked: {checked}"))
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+5.5: QRadioButton - EXCLUSIVE CHOICE
+────────────────────────────────────────────────────────────────────────────
+
+WHY IT EXISTS:
+--------------
+For mutually exclusive choices (only ONE can be selected at a time)
+
+WHEN TO USE:
+------------
+- Gender selection (Male/Female/Other)
+- Payment method (Credit Card / PayPal / Cash)
+- Difficulty level (Easy / Medium / Hard)
+
+HOW IT WORKS:
+-------------
+When radio buttons share the SAME PARENT, Qt automatically makes them exclusive.
+Clicking one unchecks the others.
+
+CONSTRUCTOR:
+------------
+QRadioButton(text, parent)
+
+IMPORTANT METHODS:
+------------------
+"""
+
+def example_qradiobutton():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    window.setGeometry(300, 300, 300, 200)
+    
+    # Create radio buttons with the SAME PARENT
+    radio1 = QRadioButton("Option 1", window)
+    radio2 = QRadioButton("Option 2", window)
+    radio3 = QRadioButton("Option 3", window)
+    
+    radio1.move(50, 50)
+    radio2.move(50, 80)
+    radio3.move(50, 110)
+    
+    # --- METHODS ---
+    
+    # 1. isChecked() - Check if selected
+    if radio1.isChecked():
+        print("Option 1 is selected")
+    
+    # 2. setChecked() - Select programmatically
+    radio2.setChecked(True)  # Selects Option 2 (deselects others)
+    
+    # --- SIGNALS ---
+    
+    # toggled - Emitted when selection changes
+    radio1.toggled.connect(lambda: print("Option 1 toggled"))
+    
+    # --- BUTTON GROUPS (for multiple independent groups) ---
+    
+    # If you need MULTIPLE groups of radio buttons, use QButtonGroup
+    from PyQt5.QtWidgets import QButtonGroup
+    
+    group1 = QButtonGroup(window)
+    group1.addButton(radio1)
+    group1.addButton(radio2)
+    
+    # Now radio3 is independent (not in group1)
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+5.6: QComboBox - DROPDOWN MENU
+────────────────────────────────────────────────────────────────────────────
+
+WHY IT EXISTS:
+--------------
+For selecting ONE option from a list (saves space compared to radio buttons)
+
+WHEN TO USE:
+------------
+- Country/state selection
+- Font/size pickers
+- Category filters
+
+CONSTRUCTOR:
+------------
+QComboBox(parent)
+
+IMPORTANT METHODS:
+------------------
+"""
+
+def example_qcombobox():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    combo = QComboBox(window)
+    combo.move(50, 50)
+    combo.resize(200, 30)
+    
+    # --- METHODS ---
+    
+    # 1. addItem() - Add a single item
+    combo.addItem("Python")
+    combo.addItem("Java")
+    combo.addItem("C++")
+    
+    # 2. addItems() - Add multiple items at once
+    combo.addItems(["JavaScript", "Ruby", "Go"])
+    
+    # 3. currentText() - Get selected text
+    selected = combo.currentText()  # e.g., "Python"
+    
+    # 4. currentIndex() - Get selected index (0-based)
+    index = combo.currentIndex()  # e.g., 0 for "Python"
+    
+    # 5. setCurrentIndex() - Select by index
+    combo.setCurrentIndex(2)  # Selects "C++"
+    
+    # 6. setCurrentText() - Select by text
+    combo.setCurrentText("Java")  # Selects "Java"
+    
+    # 7. clear() - Remove all items
+    combo.clear()
+    
+    # 8. count() - Get number of items
+    num_items = combo.count()
+    
+    # 9. removeItem() - Remove item by index
+    combo.removeItem(1)  # Removes "Java"
+    
+    # 10. insertItem() - Insert at specific position
+    combo.insertItem(1, "Rust")  # Inserts "Rust" at index 1
+    
+    # --- SIGNALS ---
+    
+    # currentIndexChanged - Emitted when selection changes (passes index)
+    combo.currentIndexChanged.connect(lambda idx: print(f"Selected index: {idx}"))
+    
+    # currentTextChanged - Emitted when selection changes (passes text)
+    combo.currentTextChanged.connect(lambda text: print(f"Selected: {text}"))
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+5.7: QSpinBox - INTEGER INPUT
+────────────────────────────────────────────────────────────────────────────
+
+WHY IT EXISTS:
+--------------
+For entering integers with up/down arrows (prevents invalid input)
+
+WHEN TO USE:
+------------
+- Age input
+- Quantity selectors
+- Counters
+
+CONSTRUCTOR:
+------------
+QSpinBox(parent)
+"""
+
+def example_qspinbox():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    spinbox = QSpinBox(window)
+    spinbox.move(50, 50)
+    
+    # --- METHODS ---
+    
+    # 1. setValue() - Set the value
+    spinbox.setValue(10)
+    
+    # 2. value() - Get the current value
+    current = spinbox.value()  # int
+    
+    # 3. setMinimum() / setMaximum() - Set range
+    spinbox.setMinimum(0)    # Minimum value
+    spinbox.setMaximum(100)  # Maximum value
+    
+    # 4. setRange() - Set min and max at once
+    spinbox.setRange(0, 100)
+    
+    # 5. setSingleStep() - Set increment/decrement step
+    spinbox.setSingleStep(5)  # Clicking up/down changes by 5
+    
+    # 6. setPrefix() / setSuffix() - Add text before/after number
+    spinbox.setPrefix("$")   # Displays "$10"
+    spinbox.setSuffix(" kg")  # Displays "10 kg"
+    
+    # --- SIGNALS ---
+    
+    # valueChanged - Emitted when value changes
+    spinbox.valueChanged.connect(lambda val: print(f"Value: {val}"))
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+5.8: QDoubleSpinBox - DECIMAL INPUT
+────────────────────────────────────────────────────────────────────────────
+
+WHY IT EXISTS:
+--------------
+For entering decimal numbers (floats)
+
+WHEN TO USE:
+------------
+- Price input
+- Percentage input
+- Measurements (weight, height)
+
+SAME AS QSpinBox, but:
+- value() returns float
+- setDecimals(n) sets number of decimal places
+"""
+
+def example_qdoublespinbox():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    spinbox = QDoubleSpinBox(window)
+    spinbox.move(50, 50)
+    
+    spinbox.setRange(0.0, 100.0)
+    spinbox.setDecimals(2)  # Show 2 decimal places (e.g., 10.50)
+    spinbox.setSingleStep(0.1)  # Increment by 0.1
+    spinbox.setValue(5.75)
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+────────────────────────────────────────────────────────────────────────────
+5.9: QSlider - VISUAL VALUE SELECTOR
+────────────────────────────────────────────────────────────────────────────
+
+WHY IT EXISTS:
+--------------
+For selecting a value by dragging (visual, intuitive)
+
+WHEN TO USE:
+------------
+- Volume controls
+- Brightness adjustment
+- Progress indication
+
+CONSTRUCTOR:
+------------
+QSlider(orientation, parent)
+
+orientation: Qt.Horizontal or Qt.Vertical
+"""
+
+def example_qslider():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    slider = QSlider(Qt.Horizontal, window)  # Horizontal slider
+    slider.move(50, 50)
+    slider.resize(200, 30)
+    
+    # --- METHODS ---
+    
+    # 1. setRange() - Set min and max
+    slider.setRange(0, 100)
+    
+    # 2. setValue() - Set current value
+    slider.setValue(50)
+    
+    # 3. value() - Get current value
+    current = slider.value()
+    
+    # 4. setTickPosition() - Show tick marks
+    slider.setTickPosition(QSlider.TicksBelow)  # Ticks below slider
+    # Options: TicksAbove, TicksBelow, TicksBothSides, NoTicks
+    
+    # 5. setTickInterval() - Set spacing between ticks
+    slider.setTickInterval(10)  # Tick every 10 units
+    
+    # --- SIGNALS ---
+    
+    # valueChanged - Emitted when value changes
+    slider.valueChanged.connect(lambda val: print(f"Slider: {val}"))
+    
+    # sliderPressed - Emitted when user starts dragging
+    slider.sliderPressed.connect(lambda: print("Slider pressed"))
+    
+    # sliderReleased - Emitted when user stops dragging
+    slider.sliderReleased.connect(lambda: print("Slider released"))
+    
+    window.show()
+    sys.exit(app.exec_())
+
+
+"""
+================================================================================
+SECTION 6: ICONS & IMAGES
+================================================================================
+
+WHY ICONS EXIST IN QT:
+----------------------
+Icons enhance UX by providing visual cues (buttons, menus, toolbars).
+
+HOW QT LOADS ICONS:
+-------------------
+Icons are loaded using the QIcon class. QIcon wraps an image file and 
+provides methods to scale and render it.
+
+QIcon("path/to/icon.png") creates an icon object from a file.
+
+SUPPORTED FORMATS:
+------------------
+Qt supports: PNG, JPEG, BMP, GIF, SVG, ICO
+
+PNG is recommended (supports transparency).
+SVG is best for scalable icons (no pixelation).
+
+WHY ICONS ARE OBJECTS (NOT JUST PATHS):
+----------------------------------------
+QIcon is an object because:
+1. It caches the image in memory (faster rendering)
+2. It can store multiple sizes (for high-DPI screens)
+3. It can have different states (normal, disabled, active)
+
+WHERE ICONS ARE STORED:
+-----------------------
+1. In the same folder as your script
+2. In a resources folder (e.g., "resources/icons/")
+3. Embedded in the executable using Qt Resource System (.qrc files)
+
+EXAMPLE:
+--------
+"""
+
+def example_qicon():
+    app = QApplication(sys.argv)
+    window = QWidget()
+    
+    # --- WINDOW ICON ---
+    
+    # Set the window icon (appears in title bar and taskbar)
+    window.setWindowIcon(QIcon("icon.png"))
+    # WHY? Branding, easy identification in taskbar
+    
+    # --- BUTTON ICON ---
+    
+    button = QPushButton("Save", window)
+    button.setIcon(QIcon("save.png"))  # Add icon to button
+    button.setIconSize(QSize(32, 32))  # Set icon size (width, height)
+    # WHY QSize? To specify 2D dimensions (width, height)
+    
+    # --- QPIXMAP (for QLabel images) ---
+    
+    # QPixmap is for displaying images in QLabel (not interactive icons)
+    label = QLabel(window)
+    pixmap = QPixmap("photo.jpg")
+    label.setPixmap(pixmap)  # Display the image
+    
+    # Scale the pixmap
+    scaled = pixmap.scaled(200, 150, Qt.KeepAspectRatio)  # Maintain aspect ratio
+    label.setPixmap(scaled)
+    
+    window.show()
+    sys.exit(app.exec_())

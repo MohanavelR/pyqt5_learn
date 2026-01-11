@@ -1,0 +1,198 @@
+# QtWidgets - UI Components
+from PyQt5.QtWidgets import (
+    QApplication,           # Main application
+    QMainWindow,           # Main window with menubar/toolbar
+    QWidget,               # Base widget class
+    QDialog,               # Dialog window
+    
+    # Buttons
+    QPushButton,           # Standard button
+    QRadioButton,          # Radio button (exclusive choice)
+    QCheckBox,             # Checkbox
+    QToolButton,           # Toolbar button
+    QCommandLinkButton,    # Vista-style command link
+    
+    # Input Widgets
+    QLineEdit,             # Single line text input
+    QTextEdit,             # Multi-line text editor
+    QPlainTextEdit,        # Plain text editor (faster)
+    QSpinBox,              # Integer spinner
+    QDoubleSpinBox,        # Decimal spinner
+    QComboBox,             # Dropdown list
+    QFontComboBox,         # Font selector dropdown
+    QSlider,               # Slider control
+    QDial,                 # Circular dial
+    QDateEdit,             # Date input
+    QTimeEdit,             # Time input
+    QDateTimeEdit,         # Date and time input
+    
+    # Display Widgets
+    QLabel,                # Text/image display
+    QLCDNumber,            # LCD number display
+    QProgressBar,          # Progress bar
+    QCalendarWidget,       # Calendar
+    
+    # Containers
+    QGroupBox,             # Group box with title
+    QScrollArea,           # Scrollable area
+    QToolBox,              # Stacked widget with tabs
+    QTabWidget,            # Tab container
+    QStackedWidget,        # Stacked pages
+    QSplitter,             # Adjustable splitter
+    QMdiArea,              # Multiple document interface
+    QDockWidget,           # Dockable widget
+    
+    # Layouts
+    QVBoxLayout,           # Vertical layout
+    QHBoxLayout,           # Horizontal layout
+    QGridLayout,           # Grid layout
+    QFormLayout,           # Form layout (label-field pairs)
+    QStackedLayout,        # Stacked layout
+    
+    # Lists and Trees
+    QListWidget,           # Simple list
+    QListWidgetItem,       # List item
+    QTreeWidget,           # Tree view
+    QTreeWidgetItem,       # Tree item
+    QTableWidget,          # Simple table
+    QTableWidgetItem,      # Table item
+    
+    # Views (Model-View)
+    QListView,             # List view
+    QTreeView,             # Tree view
+    QTableView,            # Table view
+    QColumnView,           # Column view
+    
+    # Menus and Toolbars
+    QMenuBar,              # Menu bar
+    QMenu,                 # Menu
+    QAction,               # Action for menus/toolbars
+    QToolBar,              # Toolbar
+    QStatusBar,            # Status bar
+    
+    # Dialogs
+    QMessageBox,           # Message dialog
+    QInputDialog,          # Input dialog
+    QFileDialog,           # File open/save dialog
+    QColorDialog,          # Color picker
+    QFontDialog,           # Font picker
+    QProgressDialog,       # Progress dialog
+    QErrorMessage,         # Error message dialog
+    
+    # Other Widgets
+    QFrame,                # Frame with borders
+    QSizeGrip,             # Resize grip
+    QRubberBand,           # Rubber band for selection
+    QSpacerItem,           # Spacer for layouts
+    QButtonGroup,          # Button group manager
+)
+
+# QtCore - Core functionality
+from PyQt5.QtCore import (
+    Qt,                    # Enums and constants
+    QTimer,                # Timer
+    QTime,                 # Time handling
+    QDate,                 # Date handling
+    QDateTime,             # Date and time
+    QObject,               # Base object class
+    QThread,               # Threading
+    QUrl,                  # URL handling
+    QSize,                 # Size (width, height)
+    QPoint,                # Point (x, y)
+    QRect,                 # Rectangle
+    QByteArray,            # Byte array
+    QFile,                 # File operations
+    QIODevice,             # I/O device base
+    QTextStream,           # Text stream
+    QDataStream,           # Data stream
+    QSettings,             # Application settings
+    QVariant,              # Variant data type
+    QModelIndex,           # Model index
+    QAbstractTableModel,   # Abstract table model
+    QAbstractListModel,    # Abstract list model
+    QStringListModel,      # String list model
+    pyqtSignal,            # Signal decorator
+    pyqtSlot,              # Slot decorator
+    QPropertyAnimation,    # Property animation
+    QEasingCurve,          # Animation easing
+    QMimeData,             # MIME data for drag-drop
+    QEvent,                # Event base class
+    QTimerEvent,           # Timer event
+)
+
+# QtGui - Graphics and visual elements
+from PyQt5.QtGui import (
+    QIcon,                 # Icons
+    QPixmap,               # Images/pixmaps
+    QImage,                # Image handling
+    QPainter,              # Painting/drawing
+    QPen,                  # Pen for drawing
+    QBrush,                # Brush for filling
+    QColor,                # Color
+    QFont,                 # Font
+    QFontMetrics,          # Font measurements
+    QPalette,              # Color palette
+    QCursor,               # Mouse cursor
+    QKeySequence,          # Keyboard shortcuts
+    QTextCursor,           # Text cursor
+    QTextDocument,         # Text document
+    QTextCharFormat,       # Text character format
+    QSyntaxHighlighter,    # Syntax highlighting
+    QPaintEvent,           # Paint event
+    QMouseEvent,           # Mouse event
+    QKeyEvent,             # Keyboard event
+    QResizeEvent,          # Resize event
+    QCloseEvent,           # Close event
+    QDragEnterEvent,       # Drag enter event
+    QDropEvent,            # Drop event
+    QPolygon,              # Polygon
+    QLinearGradient,       # Linear gradient
+    QRadialGradient,       # Radial gradient
+    QConicalGradient,      # Conical gradient
+    QTransform,            # 2D transformations
+    QValidator,            # Input validator
+    QIntValidator,         # Integer validator
+    QDoubleValidator,      # Double validator
+    QRegExpValidator,      # Regex validator
+)
+
+# QtMultimedia - Audio/Video
+from PyQt5.QtMultimedia import (
+    QMediaPlayer,          # Media player
+    QMediaContent,         # Media content
+    QAudioOutput,          # Audio output
+    QSound,                # Simple sound playback
+)
+
+# QtMultimediaWidgets - Multimedia widgets
+from PyQt5.QtMultimediaWidgets import (
+    QVideoWidget,          # Video display widget
+)
+
+# QtNetwork - Network operations
+from PyQt5.QtNetwork import (
+    QNetworkAccessManager, # Network access
+    QNetworkRequest,       # Network request
+    QNetworkReply,         # Network reply
+)
+
+# QtWebEngineWidgets - Web browser
+from PyQt5.QtWebEngineWidgets import (
+    QWebEngineView,        # Web view widget
+    QWebEnginePage,        # Web page
+)
+
+# QtChart - Charts and graphs
+from PyQt5.QtChart import (
+    QChart,                # Chart
+    QChartView,            # Chart view
+    QLineSeries,           # Line series
+    QBarSeries,            # Bar series
+    QPieSeries,            # Pie series
+)
+
+# uic - UI file loader
+from PyQt5 import uic
+
+# System module
+import sys

@@ -1,0 +1,561 @@
+/*
+Qt Style Sheets (QSS) - Complete Guide
+=======================================
+QSS is like CSS for Qt applications.
+Apply styling to individual widgets or entire application.
+
+Syntax:
+Selector {
+    property: value;
+}
+
+Selectors:
+- QWidget: All widgets of this type
+- .QWidget: Direct children only
+- QWidget#id: Widget with specific object name
+- QWidget[prop="value"]: Widget with specific property
+- QWidget::pseudo-state: Pseudo-states (hover, pressed, etc.)
+
+Important: Use setObjectName() to target specific widgets:
+my_button.setObjectName("myButton")
+Then in QSS: QPushButton#myButton { ... }
+*/
+
+
+/* ===== GLOBAL STYLES ===== */
+
+* {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+}
+
+QMainWindow {
+    background-color: #f5f5f5;
+}
+
+
+/* ===== BUTTONS ===== */
+
+QPushButton {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    min-width: 80px;
+}
+
+QPushButton:hover {
+    background-color: #2980b9;
+}
+
+QPushButton:pressed {
+    background-color: #1f6396;
+    padding-top: 9px;  /* Slight "push" effect */
+}
+
+QPushButton:disabled {
+    background-color: #bdc3c7;
+    color: #95a5a6;
+}
+
+/* Danger button (for delete, remove actions) */
+QPushButton#dangerButton {
+    background-color: #e74c3c;
+}
+
+QPushButton#dangerButton:hover {
+    background-color: #c0392b;
+}
+
+/* Success button (for save, confirm actions) */
+QPushButton#successButton {
+    background-color: #27ae60;
+}
+
+QPushButton#successButton:hover {
+    background-color: #229954;
+}
+
+QToolButton {
+    background-color: transparent;
+    border: 1px solid #bdc3c7;
+    border-radius: 3px;
+    padding: 5px;
+}
+
+QToolButton:hover {
+    background-color: #ecf0f1;
+    border-color: #3498db;
+}
+
+
+/* ===== TEXT INPUTS ===== */
+
+QLineEdit {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    padding: 6px;
+    selection-background-color: #3498db;
+}
+
+QLineEdit:focus {
+    border: 2px solid #3498db;
+    padding: 5px;  /* Adjust for thicker border */
+}
+
+QLineEdit:disabled {
+    background-color: #ecf0f1;
+    color: #7f8c8d;
+}
+
+QTextEdit, QPlainTextEdit {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    padding: 8px;
+    selection-background-color: #3498db;
+}
+
+QTextEdit:focus, QPlainTextEdit:focus {
+    border: 2px solid #3498db;
+}
+
+
+/* ===== COMBO BOX ===== */
+
+QComboBox {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    padding: 6px;
+    min-width: 100px;
+}
+
+QComboBox:hover {
+    border-color: #3498db;
+}
+
+QComboBox:focus {
+    border: 2px solid #3498db;
+}
+
+/* Dropdown arrow */
+QComboBox::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QComboBox::down-arrow {
+    image: url(down-arrow.png);  /* Optional: custom arrow image */
+    width: 12px;
+    height: 12px;
+}
+
+/* Dropdown list */
+QComboBox QAbstractItemView {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    selection-background-color: #3498db;
+    selection-color: white;
+}
+
+
+/* ===== SPIN BOXES ===== */
+
+QSpinBox, QDoubleSpinBox {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    padding: 6px;
+}
+
+QSpinBox:focus, QDoubleSpinBox:focus {
+    border: 2px solid #3498db;
+}
+
+/* Up/Down buttons */
+QSpinBox::up-button, QDoubleSpinBox::up-button,
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+    background-color: #ecf0f1;
+    border: none;
+    width: 16px;
+}
+
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover,
+QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover {
+    background-color: #d5dbdb;
+}
+
+
+/* ===== SLIDERS ===== */
+
+QSlider::groove:horizontal {
+    height: 6px;
+    background: #bdc3c7;
+    border-radius: 3px;
+}
+
+QSlider::handle:horizontal {
+    background: #3498db;
+    width: 16px;
+    height: 16px;
+    margin: -5px 0;
+    border-radius: 8px;
+}
+
+QSlider::handle:horizontal:hover {
+    background: #2980b9;
+}
+
+
+/* ===== PROGRESS BAR ===== */
+
+QProgressBar {
+    background-color: #ecf0f1;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    text-align: center;
+    height: 20px;
+}
+
+QProgressBar::chunk {
+    background-color: #3498db;
+    border-radius: 3px;
+}
+
+
+/* ===== CHECKBOXES & RADIO BUTTONS ===== */
+
+QCheckBox, QRadioButton {
+    spacing: 8px;
+}
+
+QCheckBox::indicator, QRadioButton::indicator {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #bdc3c7;
+    background-color: white;
+}
+
+QCheckBox::indicator {
+    border-radius: 3px;
+}
+
+QRadioButton::indicator {
+    border-radius: 9px;
+}
+
+QCheckBox::indicator:checked, QRadioButton::indicator:checked {
+    background-color: #3498db;
+    border-color: #3498db;
+}
+
+QCheckBox::indicator:hover, QRadioButton::indicator:hover {
+    border-color: #3498db;
+}
+
+
+/* ===== TABLES ===== */
+
+QTableWidget {
+    background-color: white;
+    alternate-background-color: #f8f9fa;
+    gridline-color: #dee2e6;
+    border: 1px solid #bdc3c7;
+}
+
+QTableWidget::item {
+    padding: 5px;
+}
+
+QTableWidget::item:selected {
+    background-color: #3498db;
+    color: white;
+}
+
+QHeaderView::section {
+    background-color: #34495e;
+    color: white;
+    padding: 8px;
+    border: none;
+    font-weight: bold;
+}
+
+
+/* ===== LISTS & TREES ===== */
+
+QListWidget, QTreeWidget {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+}
+
+QListWidget::item, QTreeWidget::item {
+    padding: 5px;
+}
+
+QListWidget::item:selected, QTreeWidget::item:selected {
+    background-color: #3498db;
+    color: white;
+}
+
+QListWidget::item:hover, QTreeWidget::item:hover {
+    background-color: #ecf0f1;
+}
+
+
+/* ===== GROUP BOX ===== */
+
+QGroupBox {
+    background-color: white;
+    border: 2px solid #bdc3c7;
+    border-radius: 6px;
+    margin-top: 10px;
+    padding-top: 15px;
+    font-weight: bold;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 5px 10px;
+    background-color: #3498db;
+    color: white;
+    border-radius: 3px;
+    left: 10px;
+}
+
+
+/* ===== TABS ===== */
+
+QTabWidget::pane {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+}
+
+QTabBar::tab {
+    background-color: #ecf0f1;
+    color: #2c3e50;
+    padding: 10px 20px;
+    border: 1px solid #bdc3c7;
+    border-bottom: none;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    margin-right: 2px;
+}
+
+QTabBar::tab:selected {
+    background-color: white;
+    font-weight: bold;
+    border-bottom: 2px solid #3498db;
+}
+
+QTabBar::tab:hover:!selected {
+    background-color: #d5dbdb;
+}
+
+
+/* ===== MENU BAR ===== */
+
+QMenuBar {
+    background-color: #34495e;
+    color: white;
+    padding: 5px;
+}
+
+QMenuBar::item {
+    padding: 8px 15px;
+    border-radius: 3px;
+}
+
+QMenuBar::item:selected {
+    background-color: #3498db;
+}
+
+QMenu {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+}
+
+QMenu::item {
+    padding: 8px 30px 8px 20px;
+}
+
+QMenu::item:selected {
+    background-color: #3498db;
+    color: white;
+}
+
+
+/* ===== TOOLBAR ===== */
+
+QToolBar {
+    background-color: #ecf0f1;
+    border: 1px solid #bdc3c7;
+    padding: 5px;
+    spacing: 5px;
+}
+
+QToolBar::separator {
+    background-color: #bdc3c7;
+    width: 1px;
+    margin: 5px;
+}
+
+
+/* ===== STATUS BAR ===== */
+
+QStatusBar {
+    background-color: #34495e;
+    color: white;
+    padding: 5px;
+}
+
+
+/* ===== SCROLL BARS ===== */
+
+QScrollBar:vertical {
+    background-color: #ecf0f1;
+    width: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #bdc3c7;
+    border-radius: 6px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #95a5a6;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background-color: #ecf0f1;
+    height: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #bdc3c7;
+    border-radius: 6px;
+    min-width: 20px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: #95a5a6;
+}
+
+
+/* ===== TOOLTIPS ===== */
+
+QToolTip {
+    background-color: #34495e;
+    color: white;
+    border: 1px solid #2c3e50;
+    padding: 5px;
+    border-radius: 3px;
+}
+
+
+/*
+ADVANCED QSS TECHNIQUES
+=======================
+
+1. PROPERTY SELECTORS
+---------------------
+QPushButton[class="danger"] {
+    background-color: red;
+}
+
+# In Python:
+button.setProperty("class", "danger")
+button.style().unpolish(button)
+button.style().polish(button)
+
+
+2. DESCENDANT SELECTORS
+-----------------------
+QDialog QPushButton {
+    /* Only buttons inside dialogs */
+}
+
+
+3. CHILD SELECTORS
+------------------
+QWidget > QPushButton {
+    /* Only direct children */
+}
+
+
+4. MULTIPLE SELECTORS
+---------------------
+QPushButton, QToolButton {
+    /* Apply to both */
+}
+
+
+5. PSEUDO-STATES
+----------------
+:hover - Mouse over
+:pressed - Being clicked
+:checked - Checkbox/radio checked
+:focus - Has keyboard focus
+:disabled - Widget disabled
+:on - Toggle button on
+:off - Toggle button off
+
+
+6. SUB-CONTROLS
+---------------
+QComboBox::drop-down
+QSpinBox::up-button
+QScrollBar::handle
+QTabBar::tab
+
+
+HOW TO APPLY STYLESHEETS
+=========================
+
+1. Application-wide:
+app.setStyleSheet(qss_string)
+
+2. Widget-specific:
+widget.setStyleSheet(qss_string)
+
+3. From file:
+with open('style.qss', 'r') as f:
+    app.setStyleSheet(f.read())
+
+4. Dynamic styling:
+button.setProperty('state', 'error')
+button.style().unpolish(button)
+button.style().polish(button)
+
+
+COMMON MISTAKES
+===============
+❌ Forgetting to unpolish/polish after setProperty()
+❌ Using wrong selectors (missing #, ., ::)
+❌ Not escaping special characters in file paths
+❌ Conflicting styles (more specific selector wins)
+❌ Forgetting that child widgets inherit styles
+
+
+BEST PRACTICES
+==============
+✅ Use external .qss files for large projects
+✅ Use object names for specific styling
+✅ Keep styles consistent (color scheme)
+✅ Test on different platforms
+✅ Use CSS color names or hex codes
+✅ Comment your stylesheets
+✅ Use variables (Qt doesn't support this, but you can preprocess)
+*/

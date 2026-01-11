@@ -1,0 +1,18 @@
+# PyQt5 Production Application Requirements
+# ==========================================
+
+# Core PyQt5 framework
+PyQt5==5.15.10
+
+# Optional: PyQt5 tools (Qt Designer, uic compiler)
+# PyQt5-tools==5.15.9.3.3
+
+# Optional: Additional PyQt modules
+# PyQt5-sip==12.13.0
+
+# Optional: For advanced features
+# pyqtgraph==0.13.3  # Scientific plotting
+# QtAwesome==1.2.3   # Font icons
+
+# Development dependencies (optional)
+# pyqt5-stubs==5.15.6.0  # Type hints for PyQt5

@@ -1,0 +1,2936 @@
+# PyQt5 Complete UI Components Reference
+
+## Basic Input Widgets
+
+### QPushButton
+```python
+# Connect to function
+button.clicked.connect(function)
+button.pressed.connect(function)
+button.released.connect(function)
+button.toggled.connect(function)  # For checkable buttons
+
+# Get value
+text = button.text()
+is_checked = button.isChecked()  # For checkable buttons
+is_down = button.isDown()
+
+# Set value
+button.setText("text")
+button.setCheckable(True)
+button.setChecked(True)
+
+# Mouse events
+button.enterEvent = lambda event: function()
+button.leaveEvent = lambda event: function()
+```
+
+### QRadioButton
+```python
+# Connect to function
+radio.toggled.connect(function)
+radio.clicked.connect(function)
+radio.pressed.connect(function)
+radio.released.connect(function)
+
+# Get value
+is_checked = radio.isChecked()
+sender = self.sender()
+text = radio.text()
+
+# Set value
+radio.setChecked(True)
+radio.setText("text")
+
+# Mouse events
+radio.enterEvent = lambda event: function()
+radio.leaveEvent = lambda event: function()
+```
+
+### QCheckBox
+```python
+# Connect to function
+checkBox.stateChanged.connect(function)
+checkBox.toggled.connect(function)
+checkBox.clicked.connect(function)
+checkBox.pressed.connect(function)
+checkBox.released.connect(function)
+
+# Get value
+text = checkBox.text()
+is_checked = checkBox.isChecked()
+state = checkBox.checkState()  # Qt.Unchecked, Qt.PartiallyChecked, Qt.Checked
+
+# Set value
+checkBox.setChecked(True)
+checkBox.setCheckState(Qt.PartiallyChecked)
+checkBox.setTristate(True)
+
+# Mouse events
+checkBox.enterEvent = lambda event: function()
+checkBox.leaveEvent = lambda event: function()
+```
+
+### QLineEdit
+```python
+# Connect to function
+lineEdit.textChanged.connect(function)
+lineEdit.editingFinished.connect(function)
+lineEdit.returnPressed.connect(function)
+lineEdit.textEdited.connect(function)
+lineEdit.selectionChanged.connect(function)
+lineEdit.cursorPositionChanged.connect(function)
+lineEdit.inputRejected.connect(function)
+
+# Get value
+text = lineEdit.text()
+selected_text = lineEdit.selectedText()
+cursor_position = lineEdit.cursorPosition()
+has_acceptable_input = lineEdit.hasAcceptableInput()
+
+# Set value
+lineEdit.setText("text")
+lineEdit.clear()
+lineEdit.setPlaceholderText("placeholder")
+lineEdit.setMaxLength(50)
+lineEdit.setReadOnly(True)
+lineEdit.setEchoMode(QLineEdit.Password)
+
+# Mouse events
+lineEdit.enterEvent = lambda event: function()
+lineEdit.leaveEvent = lambda event: function()
+```
+
+### QTextEdit
+```python
+# Connect to function
+textEdit.textChanged.connect(function)
+textEdit.selectionChanged.connect(function)
+textEdit.cursorPositionChanged.connect(function)
+textEdit.currentCharFormatChanged.connect(function)
+textEdit.copyAvailable.connect(function)
+textEdit.redoAvailable.connect(function)
+textEdit.undoAvailable.connect(function)
+
+# Get value
+text = textEdit.toPlainText()
+html = textEdit.toHtml()
+selected_text = textEdit.textCursor().selectedText()
+
+# Set value
+textEdit.setPlainText("text")
+textEdit.setHtml("<b>HTML</b>")
+textEdit.clear()
+textEdit.setReadOnly(True)
+textEdit.append("new line")
+textEdit.insertPlainText("text")
+
+# Mouse events
+textEdit.enterEvent = lambda event: function()
+textEdit.leaveEvent = lambda event: function()
+```
+
+### QPlainTextEdit
+```python
+# Connect to function
+plainTextEdit.textChanged.connect(function)
+plainTextEdit.selectionChanged.connect(function)
+plainTextEdit.cursorPositionChanged.connect(function)
+plainTextEdit.blockCountChanged.connect(function)
+plainTextEdit.modificationChanged.connect(function)
+plainTextEdit.copyAvailable.connect(function)
+plainTextEdit.redoAvailable.connect(function)
+plainTextEdit.undoAvailable.connect(function)
+
+# Get value
+text = plainTextEdit.toPlainText()
+block_count = plainTextEdit.blockCount()
+
+# Set value
+plainTextEdit.setPlainText("text")
+plainTextEdit.clear()
+plainTextEdit.appendPlainText("line")
+plainTextEdit.insertPlainText("text")
+
+# Mouse events
+plainTextEdit.enterEvent = lambda event: function()
+plainTextEdit.leaveEvent = lambda event: function()
+```
+
+## Selection Widgets
+
+### QComboBox
+```python
+# Connect to function
+comboBox.currentIndexChanged.connect(function)
+comboBox.currentTextChanged.connect(function)
+comboBox.activated.connect(function)
+comboBox.highlighted.connect(function)
+comboBox.editTextChanged.connect(function)  # If editable
+
+# Get value
+current_text = comboBox.currentText()
+current_index = comboBox.currentIndex()
+item_text = comboBox.itemText(index)
+current_data = comboBox.currentData()
+item_data = comboBox.itemData(index)
+count = comboBox.count()
+
+# Set value
+comboBox.setCurrentIndex(index)
+comboBox.setCurrentText("text")
+comboBox.addItem("item")
+comboBox.addItem("item", userData)
+comboBox.addItems(["item1", "item2"])
+comboBox.insertItem(index, "item")
+comboBox.removeItem(index)
+comboBox.clear()
+comboBox.setEditable(True)
+
+# Mouse events
+comboBox.enterEvent = lambda event: function()
+comboBox.leaveEvent = lambda event: function()
+```
+
+### QListWidget
+```python
+# Connect to function
+listWidget.itemClicked.connect(function)
+listWidget.itemDoubleClicked.connect(function)
+listWidget.itemPressed.connect(function)
+listWidget.itemActivated.connect(function)
+listWidget.itemEntered.connect(function)
+listWidget.itemSelectionChanged.connect(function)
+listWidget.currentItemChanged.connect(function)
+listWidget.currentTextChanged.connect(function)
+listWidget.currentRowChanged.connect(function)
+listWidget.itemChanged.connect(function)
+
+# Get value
+current_item = listWidget.currentItem()
+current_text = current_item.text() if current_item else None
+current_row = listWidget.currentRow()
+selected_items = listWidget.selectedItems()
+count = listWidget.count()
+item = listWidget.item(row)
+
+# Set value
+listWidget.addItem("item")
+listWidget.addItems(["item1", "item2"])
+listWidget.insertItem(row, "item")
+listWidget.setCurrentRow(row)
+listWidget.setCurrentItem(item)
+listWidget.clear()
+listWidget.takeItem(row)
+listWidget.sortItems()
+
+# Mouse events
+listWidget.enterEvent = lambda event: function()
+listWidget.leaveEvent = lambda event: function()
+```
+
+### QTableWidget
+```python
+# Connect to function
+tableWidget.itemClicked.connect(function)
+tableWidget.itemDoubleClicked.connect(function)
+tableWidget.itemPressed.connect(function)
+tableWidget.itemActivated.connect(function)
+tableWidget.itemEntered.connect(function)
+tableWidget.itemSelectionChanged.connect(function)
+tableWidget.cellClicked.connect(function)
+tableWidget.cellDoubleClicked.connect(function)
+tableWidget.cellPressed.connect(function)
+tableWidget.cellActivated.connect(function)
+tableWidget.cellEntered.connect(function)
+tableWidget.cellChanged.connect(function)
+tableWidget.currentItemChanged.connect(function)
+tableWidget.currentCellChanged.connect(function)
+tableWidget.itemChanged.connect(function)
+
+# Get value
+item = tableWidget.item(row, column)
+text = item.text() if item else None
+current_row = tableWidget.currentRow()
+current_column = tableWidget.currentColumn()
+selected_items = tableWidget.selectedItems()
+selected_ranges = tableWidget.selectedRanges()
+row_count = tableWidget.rowCount()
+column_count = tableWidget.columnCount()
+
+# Set value
+tableWidget.setItem(row, column, QTableWidgetItem("text"))
+tableWidget.setRowCount(rows)
+tableWidget.setColumnCount(columns)
+tableWidget.setHorizontalHeaderLabels(["Col1", "Col2"])
+tableWidget.setVerticalHeaderLabels(["Row1", "Row2"])
+tableWidget.insertRow(row)
+tableWidget.insertColumn(column)
+tableWidget.removeRow(row)
+tableWidget.removeColumn(column)
+tableWidget.clear()
+tableWidget.clearContents()
+
+# Mouse events
+tableWidget.enterEvent = lambda event: function()
+tableWidget.leaveEvent = lambda event: function()
+```
+
+### QTreeWidget
+```python
+# Connect to function
+treeWidget.itemClicked.connect(function)
+treeWidget.itemDoubleClicked.connect(function)
+treeWidget.itemPressed.connect(function)
+treeWidget.itemActivated.connect(function)
+treeWidget.itemEntered.connect(function)
+treeWidget.itemSelectionChanged.connect(function)
+treeWidget.itemExpanded.connect(function)
+treeWidget.itemCollapsed.connect(function)
+treeWidget.itemChanged.connect(function)
+treeWidget.currentItemChanged.connect(function)
+
+# Get value
+current_item = treeWidget.currentItem()
+text = current_item.text(column) if current_item else None
+selected_items = treeWidget.selectedItems()
+top_level_item = treeWidget.topLevelItem(index)
+top_level_count = treeWidget.topLevelItemCount()
+
+# Set value
+item = QTreeWidgetItem(["text"])
+treeWidget.addTopLevelItem(item)
+treeWidget.insertTopLevelItem(index, item)
+treeWidget.setHeaderLabels(["Column1", "Column2"])
+treeWidget.clear()
+item.addChild(child_item)
+item.setExpanded(True)
+
+# Mouse events
+treeWidget.enterEvent = lambda event: function()
+treeWidget.leaveEvent = lambda event: function()
+```
+
+### QListView
+```python
+# Connect to function (with models)
+listView.clicked.connect(function)
+listView.doubleClicked.connect(function)
+listView.pressed.connect(function)
+listView.activated.connect(function)
+listView.entered.connect(function)
+
+# Get value
+model = listView.model()
+current_index = listView.currentIndex()
+selected_indexes = listView.selectedIndexes()
+
+# Set value
+listView.setModel(model)
+listView.setCurrentIndex(index)
+
+# Mouse events
+listView.enterEvent = lambda event: function()
+listView.leaveEvent = lambda event: function()
+```
+
+### QTableView
+```python
+# Connect to function (with models)
+tableView.clicked.connect(function)
+tableView.doubleClicked.connect(function)
+tableView.pressed.connect(function)
+tableView.activated.connect(function)
+tableView.entered.connect(function)
+
+# Get value
+model = tableView.model()
+current_index = tableView.currentIndex()
+selected_indexes = tableView.selectedIndexes()
+
+# Set value
+tableView.setModel(model)
+tableView.setCurrentIndex(index)
+
+# Mouse events
+tableView.enterEvent = lambda event: function()
+tableView.leaveEvent = lambda event: function()
+```
+
+### QTreeView
+```python
+# Connect to function (with models)
+treeView.clicked.connect(function)
+treeView.doubleClicked.connect(function)
+treeView.pressed.connect(function)
+treeView.activated.connect(function)
+treeView.entered.connect(function)
+treeView.expanded.connect(function)
+treeView.collapsed.connect(function)
+
+# Get value
+model = treeView.model()
+current_index = treeView.currentIndex()
+selected_indexes = treeView.selectedIndexes()
+
+# Set value
+treeView.setModel(model)
+treeView.setCurrentIndex(index)
+treeView.expand(index)
+treeView.collapse(index)
+
+# Mouse events
+treeView.enterEvent = lambda event: function()
+treeView.leaveEvent = lambda event: function()
+```
+
+### QColumnView
+```python
+# Connect to function (with models)
+columnView.clicked.connect(function)
+columnView.updatePreviewWidget.connect(function)
+
+# Get value
+model = columnView.model()
+preview_widget = columnView.previewWidget()
+
+# Set value
+columnView.setModel(model)
+columnView.setPreviewWidget(widget)
+
+# Mouse events
+columnView.enterEvent = lambda event: function()
+columnView.leaveEvent = lambda event: function()
+```
+
+## Numeric Input Widgets
+
+### QSpinBox
+```python
+# Connect to function
+spinBox.valueChanged.connect(function)
+spinBox.textChanged.connect(function)
+spinBox.editingFinished.connect(function)
+
+# Get value
+value = spinBox.value()
+text = spinBox.text()
+minimum = spinBox.minimum()
+maximum = spinBox.maximum()
+single_step = spinBox.singleStep()
+
+# Set value
+spinBox.setValue(10)
+spinBox.setMinimum(0)
+spinBox.setMaximum(100)
+spinBox.setRange(0, 100)
+spinBox.setSingleStep(1)
+spinBox.setPrefix("$")
+spinBox.setSuffix(" units")
+
+# Mouse events
+spinBox.enterEvent = lambda event: function()
+spinBox.leaveEvent = lambda event: function()
+```
+
+### QDoubleSpinBox
+```python
+# Connect to function
+doubleSpinBox.valueChanged.connect(function)
+doubleSpinBox.textChanged.connect(function)
+doubleSpinBox.editingFinished.connect(function)
+
+# Get value
+value = doubleSpinBox.value()
+text = doubleSpinBox.text()
+decimals = doubleSpinBox.decimals()
+
+# Set value
+doubleSpinBox.setValue(10.5)
+doubleSpinBox.setDecimals(2)
+doubleSpinBox.setRange(0.0, 100.0)
+doubleSpinBox.setSingleStep(0.1)
+doubleSpinBox.setPrefix("$")
+doubleSpinBox.setSuffix(" kg")
+
+# Mouse events
+doubleSpinBox.enterEvent = lambda event: function()
+doubleSpinBox.leaveEvent = lambda event: function()
+```
+
+### QSlider
+```python
+# Connect to function
+slider.valueChanged.connect(function)
+slider.sliderPressed.connect(function)
+slider.sliderReleased.connect(function)
+slider.sliderMoved.connect(function)
+slider.rangeChanged.connect(function)
+slider.actionTriggered.connect(function)
+
+# Get value
+value = slider.value()
+minimum = slider.minimum()
+maximum = slider.maximum()
+single_step = slider.singleStep()
+page_step = slider.pageStep()
+tick_interval = slider.tickInterval()
+
+# Set value
+slider.setValue(50)
+slider.setMinimum(0)
+slider.setMaximum(100)
+slider.setRange(0, 100)
+slider.setOrientation(Qt.Horizontal)
+slider.setTickPosition(QSlider.TicksBelow)
+slider.setTickInterval(10)
+slider.setSingleStep(1)
+slider.setPageStep(10)
+
+# Mouse events
+slider.enterEvent = lambda event: function()
+slider.leaveEvent = lambda event: function()
+```
+
+### QDial
+```python
+# Connect to function
+dial.valueChanged.connect(function)
+dial.sliderPressed.connect(function)
+dial.sliderReleased.connect(function)
+dial.sliderMoved.connect(function)
+dial.rangeChanged.connect(function)
+dial.actionTriggered.connect(function)
+
+# Get value
+value = dial.value()
+
+# Set value
+dial.setValue(50)
+dial.setRange(0, 100)
+dial.setNotchesVisible(True)
+dial.setWrapping(True)
+dial.setNotchTarget(3.7)
+
+# Mouse events
+dial.enterEvent = lambda event: function()
+dial.leaveEvent = lambda event: function()
+```
+
+### QScrollBar
+```python
+# Connect to function
+scrollBar.valueChanged.connect(function)
+scrollBar.sliderPressed.connect(function)
+scrollBar.sliderReleased.connect(function)
+scrollBar.sliderMoved.connect(function)
+scrollBar.rangeChanged.connect(function)
+scrollBar.actionTriggered.connect(function)
+
+# Get value
+value = scrollBar.value()
+
+# Set value
+scrollBar.setValue(50)
+scrollBar.setRange(0, 100)
+scrollBar.setOrientation(Qt.Horizontal)
+scrollBar.setPageStep(10)
+scrollBar.setSingleStep(1)
+
+# Mouse events
+scrollBar.enterEvent = lambda event: function()
+scrollBar.leaveEvent = lambda event: function()
+```
+
+## Date and Time Widgets
+
+### QCalendarWidget
+```python
+# Connect to function
+calendar.selectionChanged.connect(function)
+calendar.clicked.connect(function)
+calendar.activated.connect(function)
+calendar.currentPageChanged.connect(function)
+
+# Get value
+selected_date = calendar.selectedDate()
+py_date = selected_date.toPyDate()
+formatted = selected_date.toString("yyyy-MM-dd")
+minimum_date = calendar.minimumDate()
+maximum_date = calendar.maximumDate()
+
+# Set value
+calendar.setSelectedDate(QDate(2024, 1, 1))
+calendar.setMinimumDate(QDate(2020, 1, 1))
+calendar.setMaximumDate(QDate(2030, 12, 31))
+calendar.setDateRange(min_date, max_date)
+calendar.setFirstDayOfWeek(Qt.Monday)
+calendar.setGridVisible(True)
+
+# Mouse events
+calendar.enterEvent = lambda event: function()
+calendar.leaveEvent = lambda event: function()
+```
+
+### QDateEdit
+```python
+# Connect to function
+dateEdit.dateChanged.connect(function)
+dateEdit.timeChanged.connect(function)  # If has time
+dateEdit.dateTimeChanged.connect(function)  # If has time
+dateEdit.editingFinished.connect(function)
+
+# Get value
+date = dateEdit.date()
+py_date = date.toPyDate()
+text = dateEdit.text()
+minimum = dateEdit.minimumDate()
+maximum = dateEdit.maximumDate()
+
+# Set value
+dateEdit.setDate(QDate(2024, 1, 1))
+dateEdit.setDisplayFormat("yyyy-MM-dd")
+dateEdit.setMinimumDate(QDate(2020, 1, 1))
+dateEdit.setMaximumDate(QDate(2030, 12, 31))
+dateEdit.setDateRange(min_date, max_date)
+dateEdit.setCalendarPopup(True)
+
+# Mouse events
+dateEdit.enterEvent = lambda event: function()
+dateEdit.leaveEvent = lambda event: function()
+```
+
+### QTimeEdit
+```python
+# Connect to function
+timeEdit.timeChanged.connect(function)
+timeEdit.editingFinished.connect(function)
+
+# Get value
+time = timeEdit.time()
+py_time = time.toPyTime()
+text = timeEdit.text()
+
+# Set value
+timeEdit.setTime(QTime(14, 30, 0))
+timeEdit.setDisplayFormat("HH:mm:ss")
+timeEdit.setMinimumTime(QTime(0, 0, 0))
+timeEdit.setMaximumTime(QTime(23, 59, 59))
+timeEdit.setTimeRange(min_time, max_time)
+
+# Mouse events
+timeEdit.enterEvent = lambda event: function()
+timeEdit.leaveEvent = lambda event: function()
+```
+
+### QDateTimeEdit
+```python
+# Connect to function
+dateTimeEdit.dateTimeChanged.connect(function)
+dateTimeEdit.dateChanged.connect(function)
+dateTimeEdit.timeChanged.connect(function)
+dateTimeEdit.editingFinished.connect(function)
+
+# Get value
+datetime = dateTimeEdit.dateTime()
+py_datetime = datetime.toPyDateTime()
+date = dateTimeEdit.date()
+time = dateTimeEdit.time()
+
+# Set value
+dateTimeEdit.setDateTime(QDateTime.currentDateTime())
+dateTimeEdit.setDisplayFormat("yyyy-MM-dd HH:mm:ss")
+dateTimeEdit.setMinimumDateTime(min_dt)
+dateTimeEdit.setMaximumDateTime(max_dt)
+dateTimeEdit.setCalendarPopup(True)
+
+# Mouse events
+dateTimeEdit.enterEvent = lambda event: function()
+dateTimeEdit.leaveEvent = lambda event: function()
+```
+
+## Display Widgets
+
+### QLabel
+```python
+# Connect to function
+label.linkActivated.connect(function)
+label.linkHovered.connect(function)
+
+# Get value
+text = label.text()
+pixmap = label.pixmap()
+movie = label.movie()
+
+# Set value
+label.setText("text")
+label.setPixmap(QPixmap("image.png"))
+label.setMovie(QMovie("animation.gif"))
+label.clear()
+label.setAlignment(Qt.AlignCenter)
+label.setWordWrap(True)
+label.setTextFormat(Qt.RichText)
+label.setOpenExternalLinks(True)
+
+# Mouse events
+label.enterEvent = lambda event: function()
+label.leaveEvent = lambda event: function()
+label.mousePressEvent = lambda event: function()
+label.mouseReleaseEvent = lambda event: function()
+label.mouseMoveEvent = lambda event: function()
+```
+
+### QLCDNumber
+```python
+# Connect to function
+lcdNumber.overflow.connect(function)
+
+# Get value
+value = lcdNumber.value()
+int_value = lcdNumber.intValue()
+
+# Set value
+lcdNumber.display(42)
+lcdNumber.display("12:30")
+lcdNumber.setDigitCount(8)
+lcdNumber.setMode(QLCDNumber.Dec)  # Dec, Hex, Oct, Bin
+lcdNumber.setSegmentStyle(QLCDNumber.Flat)
+
+# Mouse events
+lcdNumber.enterEvent = lambda event: function()
+lcdNumber.leaveEvent = lambda event: function()
+```
+
+### QProgressBar
+```python
+# Connect to function
+progressBar.valueChanged.connect(function)
+
+# Get value
+value = progressBar.value()
+text = progressBar.text()
+minimum = progressBar.minimum()
+maximum = progressBar.maximum()
+
+# Set value
+progressBar.setValue(50)
+progressBar.setRange(0, 100)
+progressBar.setMinimum(0)
+progressBar.setMaximum(100)
+progressBar.setTextVisible(True)
+progressBar.setFormat("%p%")
+progressBar.setOrientation(Qt.Horizontal)
+progressBar.setInvertedAppearance(True)
+progressBar.reset()
+
+# Mouse events
+progressBar.enterEvent = lambda event: function()
+progressBar.leaveEvent = lambda event: function()
+```
+
+### QGraphicsView
+```python
+# Connect to function (scene-based)
+graphicsView.rubberBandChanged.connect(function)
+
+# Get value
+scene = graphicsView.scene()
+items = graphicsView.items()
+transform = graphicsView.transform()
+
+# Set value
+graphicsView.setScene(scene)
+graphicsView.setRenderHint(QPainter.Antialiasing)
+graphicsView.scale(1.5, 1.5)
+graphicsView.rotate(45)
+graphicsView.resetTransform()
+
+# Mouse events
+graphicsView.enterEvent = lambda event: function()
+graphicsView.leaveEvent = lambda event: function()
+```
+
+## Button Widgets
+
+### QToolButton
+```python
+# Connect to function
+toolButton.clicked.connect(function)
+toolButton.pressed.connect(function)
+toolButton.released.connect(function)
+toolButton.triggered.connect(function)
+
+# Get value
+text = toolButton.text()
+is_checked = toolButton.isChecked()
+default_action = toolButton.defaultAction()
+
+# Set value
+toolButton.setText("text")
+toolButton.setIcon(QIcon("icon.png"))
+toolButton.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
+toolButton.setPopupMode(QToolButton.MenuButtonPopup)
+toolButton.setMenu(menu)
+toolButton.setDefaultAction(action)
+toolButton.setCheckable(True)
+
+# Mouse events
+toolButton.enterEvent = lambda event: function()
+toolButton.leaveEvent = lambda event: function()
+```
+
+### QCommandLinkButton
+```python
+# Connect to function
+commandLinkButton.clicked.connect(function)
+commandLinkButton.pressed.connect(function)
+commandLinkButton.released.connect(function)
+
+# Get value
+text = commandLinkButton.text()
+description = commandLinkButton.description()
+
+# Set value
+commandLinkButton.setText("Title")
+commandLinkButton.setDescription("Description")
+commandLinkButton.setIcon(QIcon("icon.png"))
+
+# Mouse events
+commandLinkButton.enterEvent = lambda event: function()
+commandLinkButton.leaveEvent = lambda event: function()
+```
+
+### QButtonGroup
+```python
+# Connect to function
+buttonGroup.buttonClicked.connect(function)
+buttonGroup.buttonPressed.connect(function)
+buttonGroup.buttonReleased.connect(function)
+buttonGroup.buttonToggled.connect(function)
+buttonGroup.idClicked.connect(function)
+buttonGroup.idPressed.connect(function)
+buttonGroup.idReleased.connect(function)
+buttonGroup.idToggled.connect(function)
+
+# Get value
+checked_button = buttonGroup.checkedButton()
+checked_id = buttonGroup.checkedId()
+buttons = buttonGroup.buttons()
+button = buttonGroup.button(id)
+
+# Set value
+buttonGroup.addButton(button)
+buttonGroup.addButton(button, id)
+buttonGroup.removeButton(button)
+buttonGroup.setExclusive(True)
+```
+
+## Container Widgets
+
+### QTabWidget
+```python
+# Connect to function
+tabWidget.currentChanged.connect(function)
+tabWidget.tabCloseRequested.connect(function)
+tabWidget.tabBarClicked.connect(function)
+tabWidget.tabBarDoubleClicked.connect(function)
+
+# Get value
+current_index = tabWidget.currentIndex()
+current_widget = tabWidget.currentWidget()
+tab_text = tabWidget.tabText(index)
+tab_tool_tip = tabWidget.tabToolTip(index)
+count = tabWidget.count()
+widget = tabWidget.widget(index)
+
+# Set value
+tabWidget.setCurrentIndex(index)
+tabWidget.setCurrentWidget(widget)
+tabWidget.addTab(widget, "Tab Name")
+tabWidget.addTab(widget, QIcon("icon.png"), "Tab")
+tabWidget.insertTab(index, widget, "Tab")
+tabWidget.removeTab(index)
+tabWidget.setTabText(index, "New Name")
+tabWidget.setTabIcon(index, QIcon("icon.png"))
+tabWidget.setTabToolTip(index, "tooltip")
+tabWidget.setTabsClosable(True)
+tabWidget.setMovable(True)
+tabWidget.clear()
+
+# Mouse events
+tabWidget.enterEvent = lambda event: function()
+tabWidget.leaveEvent = lambda event: function()
+```
+
+### QTabBar
+```python
+# Connect to function
+tabBar.currentChanged.connect(function)
+tabBar.tabCloseRequested.connect(function)
+tabBar.tabMoved.connect(function)
+tabBar.tabBarClicked.connect(function)
+tabBar.tabBarDoubleClicked.connect(function)
+
+# Get value
+current_index = tabBar.currentIndex()
+tab_text = tabBar.tabText(index)
+count = tabBar.count()
+
+# Set value
+tabBar.setCurrentIndex(index)
+tabBar.addTab("Tab")
+tabBar.insertTab(index, "Tab")
+tabBar.removeTab(index)
+tabBar.setTabText(index, "text")
+
+# Mouse events
+tabBar.enterEvent = lambda event: function()
+tabBar.leaveEvent = lambda event: function()
+```
+
+### QStackedWidget
+```python
+# Connect to function
+stackedWidget.currentChanged.connect(function)
+stackedWidget.widgetRemoved.connect(function)
+
+# Get value
+current_index = stackedWidget.currentIndex()
+current_widget = stackedWidget.currentWidget()
+count = stackedWidget.count()
+widget = stackedWidget.widget(index)
+
+# Set value
+stackedWidget.setCurrentIndex(index)
+stackedWidget.setCurrentWidget(widget)
+stackedWidget.addWidget(widget)
+stackedWidget.insertWidget(index, widget)
+stackedWidget.removeWidget(widget)
+
+# Mouse events
+stackedWidget.enterEvent = lambda event: function()
+stackedWidget.leaveEvent = lambda event: function()
+```
+
+### QGroupBox
+```python
+# Connect to function
+groupBox.toggled.connect(function)
+groupBox.clicked.connect(function)
+
+# Get value
+title = groupBox.title()
+is_checked = groupBox.isChecked()
+is_checkable = groupBox.isCheckable()
+
+# Set value
+groupBox.setTitle("Title")
+groupBox.setCheckable(True)
+groupBox.setChecked(True)
+groupBox.setAlignment(Qt.AlignLeft)
+groupBox.setFlat(True)
+
+# Mouse events
+groupBox.enterEvent = lambda event: function()
+groupBox.leaveEvent = lambda event: function()
+```
+
+### QScrollArea
+```python
+# Get value
+widget = scrollArea.widget()
+horizontal_bar = scrollArea.horizontalScrollBar()
+vertical_bar = scrollArea.verticalScrollBar()
+
+# Set value
+scrollArea.setWidget(widget)
+scrollArea.setWidgetResizable(True)
+scrollArea.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOn)
+scrollArea.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+
+# Mouse events
+scrollArea.enterEvent = lambda event: function()
+scrollArea.leaveEvent = lambda event: function()
+```
+
+### QToolBox
+```python
+# Connect to function
+toolBox.currentChanged.connect(function)
+
+# Get value
+current_index = toolBox.currentIndex()
+current_widget = toolBox.currentWidget()
+count = toolBox.count()
+item_text = toolBox.itemText(index)
+
+# Set value
+toolBox.addItem(widget, "Item")
+toolBox.addItem(widget, QIcon("icon.png"), "Item")
+toolBox.insertItem(index, widget, "Item")
+toolBox.removeItem(index)
+toolBox.setCurrentIndex(index)
+toolBox.setCurrentWidget(widget)
+toolBox.setItemText(index, "text")
+toolBox.setItemIcon(index, QIcon("icon.png"))
+toolBox.setItemEnabled(index, True)
+
+# Mouse events
+toolBox.enterEvent = lambda event: function()
+toolBox.leaveEvent = lambda event: function()
+```
+
+### QFrame
+```python
+# Get value
+frame_shape = frame.frameShape()
+frame_shadow = frame.frameShadow()
+line_width = frame.lineWidth()
+
+# Set value
+frame.setFrameShape(QFrame.Box)
+frame.setFrameShadow(QFrame.Raised)
+frame.setLineWidth(2)
+frame.setMidLineWidth(1)
+
+# Mouse events
+frame.enterEvent = lambda event: function()
+frame.leaveEvent = lambda event: function()
+```
+
+### QWidget (Base)
+```python
+# Get value
+size = widget.size()
+position = widget.pos()
+is_visible = widget.isVisible()
+is_enabled = widget.isEnabled()
+geometry = widget.geometry()
+parent = widget.parent()
+
+# Set value
+widget.setGeometry(x, y, width, height)
+widget.resize(width, height)
+widget.move(x, y)
+widget.setVisible(True)
+widget.setEnabled(True)
+widget.setToolTip("tooltip")
+widget.setStatusTip("status tip")
+widget.setStyleSheet("background-color: red;")
+widget.setWindowTitle("Title")
+
+# Mouse events
+widget.enterEvent = lambda event: function()
+widget.leaveEvent = lambda event: function()
+```
+
+## Advanced Widgets
+
+### QTextBrowser
+```python
+# Connect to function
+textBrowser.anchorClicked.connect(function)
+textBrowser.highlighted.connect(function)
+textBrowser.sourceChanged.connect(function)
+textBrowser.backwardAvailable.connect(function)
+textBrowser.forwardAvailable.connect(function)
+textBrowser.historyChanged.connect(function)
+
+# Get value
+text = textBrowser.toPlainText()
+html = textBrowser.toHtml()
+source = textBrowser.source()
+
+# Set value
+textBrowser.setHtml("<b>HTML</b>")
+textBrowser.setSource(QUrl("file.html"))
+textBrowser.backward()
+textBrowser.forward()
+textBrowser.home()
+
+# Mouse events
+textBrowser.enterEvent = lambda event: function()
+textBrowser.leaveEvent = lambda event: function()
+```
+
+### QFontComboBox
+```python
+# Connect to function
+fontComboBox.currentFontChanged.connect(function)
+
+# Get value
+current_font = fontComboBox.currentFont()
+font_family = fontComboBox.currentText()
+
+# Set value
+fontComboBox.setCurrentFont(QFont("Arial"))
+fontComboBox.setFontFilters(QFontComboBox.ScalableFonts)
+fontComboBox.setWritingSystem(QFontDatabase.Latin)
+
+# Mouse events
+fontComboBox.enterEvent = lambda event: function()
+fontComboBox.leaveEvent = lambda event: function()
+```
+
+### QKeySequenceEdit
+```python
+# Connect to function
+keySequenceEdit.keySequenceChanged.connect(function)
+keySequenceEdit.editingFinished.connect(function)
+
+# Get value
+key_sequence = keySequenceEdit.keySequence()
+keys_string = key_sequence.toString()
+
+# Set value
+keySequenceEdit.setKeySequence(QKeySequence("Ctrl+S"))
+keySequenceEdit.clear()
+
+# Mouse events
+keySequenceEdit.enterEvent = lambda event: function()
+keySequenceEdit.leaveEvent = lambda event: function()
+```
+
+### QWebEngineView
+```python
+# Connect to function
+webView.loadStarted.connect(function)
+webView.loadProgress.connect(function)
+webView.loadFinished.connect(function)
+webView.titleChanged.connect(function)
+webView.urlChanged.connect(function)
+webView.iconChanged.connect(function)
+
+# Get value
+url = webView.url()
+title = webView.title()
+html = webView.page().toHtml(callback)
+
+# Set value
+webView.load(QUrl("https://example.com"))
+webView.setHtml("<html>...</html>")
+webView.setUrl(QUrl("https://example.com"))
+webView.back()
+webView.forward()
+webView.reload()
+
+# Mouse events
+webView.enterEvent = lambda event: function()
+webView.leaveEvent = lambda event: function()
+```
+
+### QUndoView
+```python
+# Connect to function
+undoView.clicked.connect(function)
+
+# Get value
+stack = undoView.stack()
+clean_icon = undoView.cleanIcon()
+
+# Set value
+undoView.setStack(undo_stack)
+undoView.setCleanIcon(QIcon("icon.png"))
+
+# Mouse events
+undoView.enterEvent = lambda event: function()
+undoView.leaveEvent = lambda event: function()
+```
+
+### QMdiArea
+```python
+# Connect to function
+mdiArea.subWindowActivated.connect(function)
+
+# Get value
+active_subwindow = mdiArea.activeSubWindow()
+subwindow_list = mdiArea.subWindowList()
+
+# Set value
+subwindow = mdiArea.addSubWindow(widget)
+mdiArea.setActiveSubWindow(subwindow)
+mdiArea.cascadeSubWindows()
+mdiArea.tileSubWindows()
+mdiArea.closeAllSubWindows()
+
+# Mouse events
+mdiArea.enterEvent = lambda event: function()
+mdiArea.leaveEvent = lambda event: function()
+```
+
+## Menu and Toolbar Widgets
+
+### QMenuBar
+```python
+# Connect to function
+menuBar.triggered.connect(function)
+menuBar.hovered.connect(function)
+
+# Get value
+active_action = menuBar.activeAction()
+
+# Set value
+menu = menuBar.addMenu("File")
+action = menu.addAction("New")
+menuBar.addSeparator()
+menuBar.setDefaultUp(True)
+menuBar.clear()
+
+# Mouse events
+menuBar.enterEvent = lambda event: function()
+menuBar.leaveEvent = lambda event: function()
+```
+
+### QMenu
+```python
+# Connect to function
+menu.triggered.connect(function)
+menu.hovered.connect(function)
+menu.aboutToShow.connect(function)
+menu.aboutToHide.connect(function)
+
+# Get value
+active_action = menu.activeAction()
+default_action = menu.defaultAction()
+
+# Set value
+action = menu.addAction("Item")
+action = menu.addAction(QIcon("icon.png"), "Item")
+menu.addSeparator()
+submenu = menu.addMenu("Submenu")
+menu.setDefaultAction(action)
+menu.clear()
+
+# Mouse events
+menu.enterEvent = lambda event: function()
+menu.leaveEvent = lambda event: function()
+```
+
+### QAction
+```python
+# Connect to function
+action.triggered.connect(function)
+action.toggled.connect(function)
+action.hovered.connect(function)
+action.changed.connect(function)
+
+# Get value
+text = action.text()
+is_checked = action.isChecked()
+is_enabled = action.isEnabled()
+icon = action.icon()
+shortcut = action.shortcut()
+
+# Set value
+action.setText("Action")
+action.setIcon(QIcon("icon.png"))
+action.setShortcut(QKeySequence("Ctrl+N"))
+action.setCheckable(True)
+action.setChecked(True)
+action.setEnabled(True)
+action.setStatusTip("Status tip")
+action.setToolTip("Tooltip")
+```
+
+### QToolBar
+```python
+# Connect to function
+toolBar.actionTriggered.connect(function)
+toolBar.orientationChanged.connect(function)
+toolBar.movableChanged.connect(function)
+toolBar.visibilityChanged.connect(function)
+toolBar.iconSizeChanged.connect(function)
+toolBar.toolButtonStyleChanged.connect(function)
+toolBar.topLevelChanged.connect(function)
+
+# Get value
+orientation = toolBar.orientation()
+icon_size = toolBar.iconSize()
+is_movable = toolBar.isMovable()
+
+# Set value
+action = toolBar.addAction("Action")
+action = toolBar.addAction(QIcon("icon.png"), "Action")
+toolBar.addWidget(widget)
+toolBar.addSeparator()
+toolBar.setOrientation(Qt.Horizontal)
+toolBar.setMovable(True)
+toolBar.setIconSize(QSize(32, 32))
+toolBar.setToolButtonStyle(Qt.ToolButtonTextUnderIcon)
+toolBar.clear()
+
+# Mouse events
+toolBar.enterEvent = lambda event: function()
+toolBar.leaveEvent = lambda event: function()
+```
+
+### QStatusBar
+```python
+# Connect to function
+statusBar.messageChanged.connect(function)
+
+# Get value
+current_message = statusBar.currentMessage()
+
+# Set value
+statusBar.showMessage("Message", timeout_ms)
+statusBar.clearMessage()
+statusBar.addWidget(widget)
+statusBar.addPermanentWidget(widget)
+statusBar.removeWidget(widget)
+statusBar.setSizeGripEnabled(True)
+
+# Mouse events
+statusBar.enterEvent = lambda event: function()
+statusBar.leaveEvent = lambda event: function()
+```
+
+## Dialog Widgets
+
+### QDialog
+```python
+# Connect to function
+dialog.accepted.connect(function)
+dialog.rejected.connect(function)
+dialog.finished.connect(function)
+
+# Get value
+result = dialog.result()
+is_modal = dialog.isModal()
+
+# Set value
+dialog.setModal(True)
+dialog.accept()
+dialog.reject()
+dialog.done(result)
+result = dialog.exec_()
+
+# Mouse events
+dialog.enterEvent = lambda event: function()
+dialog.leaveEvent = lambda event: function()
+```
+
+### QFileDialog
+```python
+# Static methods
+file_name, _ = QFileDialog.getOpenFileName(parent, "Caption", "", "Filter (*.txt)")
+files, _ = QFileDialog.getOpenFileNames(parent, "Caption", "", "Filter")
+directory = QFileDialog.getExistingDirectory(parent, "Caption")
+file_name, _ = QFileDialog.getSaveFileName(parent, "Caption", "", "Filter")
+
+# Connect to function
+dialog.fileSelected.connect(function)
+dialog.filesSelected.connect(function)
+dialog.currentChanged.connect(function)
+dialog.directoryEntered.connect(function)
+dialog.filterSelected.connect(function)
+dialog.urlSelected.connect(function)
+
+# Get value
+selected_files = dialog.selectedFiles()
+selected_urls = dialog.selectedUrls()
+directory = dialog.directory()
+
+# Set value
+dialog.setDirectory("/path")
+dialog.setNameFilter("Images (*.png *.jpg)")
+dialog.setFileMode(QFileDialog.ExistingFiles)
+dialog.setViewMode(QFileDialog.Detail)
+
+# Mouse events
+dialog.enterEvent = lambda event: function()
+dialog.leaveEvent = lambda event: function()
+```
+
+### QColorDialog
+```python
+# Static method
+color = QColorDialog.getColor(initial_color, parent, "Title")
+
+# Connect to function
+dialog.colorSelected.connect(function)
+dialog.currentColorChanged.connect(function)
+
+# Get value
+color = dialog.currentColor()
+selected_color = dialog.selectedColor()
+
+# Set value
+dialog.setCurrentColor(QColor(255, 0, 0))
+dialog.setOption(QColorDialog.ShowAlphaChannel)
+
+# Mouse events
+dialog.enterEvent = lambda event: function()
+dialog.leaveEvent = lambda event: function()
+```
+
+### QFontDialog
+```python
+# Static method
+font, ok = QFontDialog.getFont(initial_font, parent, "Title")
+
+# Connect to function
+dialog.fontSelected.connect(function)
+dialog.currentFontChanged.connect(function)
+
+# Get value
+font = dialog.currentFont()
+selected_font = dialog.selectedFont()
+
+# Set value
+dialog.setCurrentFont(QFont("Arial", 12))
+dialog.setOption(QFontDialog.MonospacedFonts)
+
+# Mouse events
+dialog.enterEvent = lambda event: function()
+dialog.leaveEvent = lambda event: function()
+```
+
+### QInputDialog
+```python
+# Static methods
+text, ok = QInputDialog.getText(parent, "Title", "Label", QLineEdit.Normal, "default")
+item, ok = QInputDialog.getItem(parent, "Title", "Label", items, 0, False)
+integer, ok = QInputDialog.getInt(parent, "Title", "Label", 0, -100, 100, 1)
+double, ok = QInputDialog.getDouble(parent, "Title", "Label", 0.0, -10.0, 10.0, 2)
+text, ok = QInputDialog.getMultiLineText(parent, "Title", "Label", "default")
+
+# Connect to function
+dialog.textValueChanged.connect(function)
+dialog.textValueSelected.connect(function)
+dialog.intValueChanged.connect(function)
+dialog.intValueSelected.connect(function)
+dialog.doubleValueChanged.connect(function)
+dialog.doubleValueSelected.connect(function)
+
+# Get value
+text_value = dialog.textValue()
+int_value = dialog.intValue()
+double_value = dialog.doubleValue()
+```
+
+### QMessageBox
+```python
+# Static methods
+QMessageBox.information(parent, "Title", "Message")
+QMessageBox.question(parent, "Title", "Message")
+QMessageBox.warning(parent, "Title", "Message")
+QMessageBox.critical(parent, "Title", "Message")
+QMessageBox.about(parent, "Title", "Message")
+
+# Custom buttons
+reply = QMessageBox.question(parent, "Title", "Message", 
+                              QMessageBox.Yes | QMessageBox.No | QMessageBox.Cancel)
+
+# Connect to function
+dialog.buttonClicked.connect(function)
+
+# Get value
+clicked_button = dialog.clickedButton()
+standard_button = dialog.standardButton(button)
+
+# Set value
+dialog.setText("Main message")
+dialog.setInformativeText("Additional info")
+dialog.setDetailedText("Details")
+dialog.setIcon(QMessageBox.Warning)
+dialog.setStandardButtons(QMessageBox.Ok | QMessageBox.Cancel)
+dialog.setDefaultButton(QMessageBox.Ok)
+```
+
+### QProgressDialog
+```python
+# Connect to function
+progressDialog.canceled.connect(function)
+
+# Get value
+value = progressDialog.value()
+was_canceled = progressDialog.wasCanceled()
+
+# Set value
+progressDialog.setRange(0, 100)
+progressDialog.setValue(50)
+progressDialog.setLabelText("Processing...")
+progressDialog.setCancelButtonText("Cancel")
+progressDialog.setMinimumDuration(0)
+progressDialog.setAutoClose(True)
+progressDialog.setAutoReset(True)
+progressDialog.cancel()
+progressDialog.reset()
+
+# Mouse events
+progressDialog.enterEvent = lambda event: function()
+progressDialog.leaveEvent = lambda event: function()
+```
+
+### QErrorMessage
+```python
+# Get value
+qtHandler = QErrorMessage.qtHandler()
+
+# Set value
+errorMessage.showMessage("Error message")
+
+# Mouse events
+errorMessage.enterEvent = lambda event: function()
+errorMessage.leaveEvent = lambda event: function()
+```
+
+### QWizard
+```python
+# Connect to function
+wizard.currentIdChanged.connect(function)
+wizard.helpRequested.connect(function)
+wizard.customButtonClicked.connect(function)
+wizard.pageAdded.connect(function)
+wizard.pageRemoved.connect(function)
+
+# Get value
+current_id = wizard.currentId()
+current_page = wizard.currentPage()
+visited_pages = wizard.visitedPages()
+
+# Set value
+wizard.addPage(page)
+wizard.setPage(id, page)
+wizard.setStartId(id)
+wizard.next()
+wizard.back()
+wizard.restart()
+
+# Mouse events
+wizard.enterEvent = lambda event: function()
+wizard.leaveEvent = lambda event: function()
+```
+
+## Special Widgets
+
+### QDockWidget
+```python
+# Connect to function
+dockWidget.topLevelChanged.connect(function)
+dockWidget.dockLocationChanged.connect(function)
+dockWidget.visibilityChanged.connect(function)
+dockWidget.featuresChanged.connect(function)
+dockWidget.allowedAreasChanged.connect(function)
+
+# Get value
+is_floating = dockWidget.isFloating()
+widget = dockWidget.widget()
+features = dockWidget.features()
+allowed_areas = dockWidget.allowedAreas()
+
+# Set value
+dockWidget.setWidget(widget)
+dockWidget.setFloating(True)
+dockWidget.setFeatures(QDockWidget.AllDockWidgetFeatures)
+dockWidget.setAllowedAreas(Qt.LeftDockWidgetArea | Qt.RightDockWidgetArea)
+dockWidget.setTitleBarWidget(widget)
+
+# Mouse events
+dockWidget.enterEvent = lambda event: function()
+dockWidget.leaveEvent = lambda event: function()
+```
+
+### QSplitter
+```python
+# Connect to function
+splitter.splitterMoved.connect(function)
+
+# Get value
+sizes = splitter.sizes()
+count = splitter.count()
+widget = splitter.widget(index)
+handle = splitter.handle(index)
+
+# Set value
+splitter.setSizes([100, 200])
+splitter.addWidget(widget)
+splitter.insertWidget(index, widget)
+splitter.setOrientation(Qt.Horizontal)
+splitter.setChildrenCollapsible(True)
+splitter.setHandleWidth(5)
+splitter.setStretchFactor(index, stretch)
+
+# Mouse events
+splitter.enterEvent = lambda event: function()
+splitter.leaveEvent = lambda event: function()
+```
+
+### QMainWindow
+```python
+# Connect to function
+mainWindow.iconSizeChanged.connect(function)
+mainWindow.toolButtonStyleChanged.connect(function)
+
+# Get value
+central_widget = mainWindow.centralWidget()
+menu_bar = mainWindow.menuBar()
+status_bar = mainWindow.statusBar()
+dock_widgets = mainWindow.findChildren(QDockWidget)
+
+# Set value
+mainWindow.setCentralWidget(widget)
+mainWindow.setMenuBar(menuBar)
+mainWindow.setStatusBar(statusBar)
+mainWindow.addToolBar(Qt.TopToolBarArea, toolBar)
+mainWindow.addDockWidget(Qt.LeftDockWidgetArea, dockWidget)
+mainWindow.setWindowTitle("Title")
+mainWindow.setWindowIcon(QIcon("icon.png"))
+
+# Mouse events
+mainWindow.enterEvent = lambda event: function()
+mainWindow.leaveEvent = lambda event: function()
+```
+
+### QSizeGrip
+```python
+# Get value
+size = sizeGrip.sizeHint()
+
+# Set value
+sizeGrip.setVisible(True)
+
+# Mouse events
+sizeGrip.enterEvent = lambda event: function()
+sizeGrip.leaveEvent = lambda event: function()
+```
+
+### QRubberBand
+```python
+# Get value
+shape = rubberBand.shape()
+geometry = rubberBand.geometry()
+
+# Set value
+rubberBand.setGeometry(x, y, width, height)
+rubberBand.move(x, y)
+rubberBand.resize(width, height)
+rubberBand.show()
+rubberBand.hide()
+
+# Mouse events
+rubberBand.enterEvent = lambda event: function()
+rubberBand.leaveEvent = lambda event: function()
+```
+
+### QOpenGLWidget
+```python
+# Override methods
+openGLWidget.initializeGL()  # Override this
+openGLWidget.resizeGL(w, h)  # Override this
+openGLWidget.paintGL()  # Override this
+
+# Get value
+context = openGLWidget.context()
+default_fbo = openGLWidget.defaultFramebufferObject()
+
+# Set value
+openGLWidget.makeCurrent()
+openGLWidget.doneCurrent()
+openGLWidget.update()
+
+# Mouse events
+openGLWidget.enterEvent = lambda event: function()
+openGLWidget.leaveEvent = lambda event: function()
+```
+
+## Layout Widgets
+
+### QHBoxLayout
+```python
+# Get value
+count = layout.count()
+item = layout.itemAt(index)
+widget = layout.itemAt(index).widget()
+
+# Set value
+layout.addWidget(widget)
+layout.addWidget(widget, stretch)
+layout.addLayout(child_layout)
+layout.addStretch(stretch)
+layout.addSpacing(size)
+layout.insertWidget(index, widget)
+layout.removeWidget(widget)
+layout.setSpacing(spacing)
+layout.setContentsMargins(left, top, right, bottom)
+```
+
+### QVBoxLayout
+```python
+# Get value
+count = layout.count()
+item = layout.itemAt(index)
+widget = layout.itemAt(index).widget()
+
+# Set value
+layout.addWidget(widget)
+layout.addWidget(widget, stretch)
+layout.addLayout(child_layout)
+layout.addStretch(stretch)
+layout.addSpacing(size)
+layout.insertWidget(index, widget)
+layout.removeWidget(widget)
+layout.setSpacing(spacing)
+layout.setContentsMargins(left, top, right, bottom)
+```
+
+### QGridLayout
+```python
+# Get value
+count = layout.count()
+row_count = layout.rowCount()
+column_count = layout.columnCount()
+item = layout.itemAtPosition(row, column)
+
+# Set value
+layout.addWidget(widget, row, column)
+layout.addWidget(widget, row, column, rowSpan, columnSpan)
+layout.addLayout(child_layout, row, column)
+layout.setRowStretch(row, stretch)
+layout.setColumnStretch(column, stretch)
+layout.setRowMinimumHeight(row, minSize)
+layout.setColumnMinimumWidth(column, minSize)
+layout.setHorizontalSpacing(spacing)
+layout.setVerticalSpacing(spacing)
+layout.setSpacing(spacing)
+layout.setContentsMargins(left, top, right, bottom)
+```
+
+### QFormLayout
+```python
+# Get value
+count = layout.count()
+row_count = layout.rowCount()
+item = layout.itemAt(row, role)
+
+# Set value
+layout.addRow("Label:", widget)
+layout.addRow(label_widget, field_widget)
+layout.insertRow(index, "Label:", widget)
+layout.removeRow(index)
+layout.setWidget(row, role, widget)
+layout.setLabelAlignment(Qt.AlignRight)
+layout.setFormAlignment(Qt.AlignLeft | Qt.AlignTop)
+layout.setFieldGrowthPolicy(QFormLayout.ExpandingFieldsGrow)
+layout.setRowWrapPolicy(QFormLayout.WrapLongRows)
+layout.setHorizontalSpacing(spacing)
+layout.setVerticalSpacing(spacing)
+layout.setSpacing(spacing)
+```
+
+### QStackedLayout
+```python
+# Connect to function
+layout.currentChanged.connect(function)
+layout.widgetRemoved.connect(function)
+
+# Get value
+current_index = layout.currentIndex()
+current_widget = layout.currentWidget()
+count = layout.count()
+widget = layout.widget(index)
+
+# Set value
+layout.setCurrentIndex(index)
+layout.setCurrentWidget(widget)
+layout.addWidget(widget)
+layout.insertWidget(index, widget)
+layout.removeWidget(widget)
+```
+
+## Graphics View Framework
+
+### QGraphicsScene
+```python
+# Connect to function
+scene.changed.connect(function)
+scene.sceneRectChanged.connect(function)
+scene.selectionChanged.connect(function)
+scene.focusItemChanged.connect(function)
+
+# Get value
+items = scene.items()
+selected_items = scene.selectedItems()
+scene_rect = scene.sceneRect()
+focus_item = scene.focusItem()
+
+# Set value
+scene.addItem(item)
+scene.addWidget(widget)
+scene.addEllipse(x, y, w, h)
+scene.addLine(x1, y1, x2, y2)
+scene.addPixmap(pixmap)
+scene.addPolygon(polygon)
+scene.addRect(x, y, w, h)
+scene.addText("text")
+scene.removeItem(item)
+scene.clear()
+scene.setSceneRect(x, y, w, h)
+```
+
+### QGraphicsItem (Base for all graphics items)
+```python
+# Get value
+pos = item.pos()
+scene_pos = item.scenePos()
+bounding_rect = item.boundingRect()
+is_selected = item.isSelected()
+is_visible = item.isVisible()
+is_enabled = item.isEnabled()
+parent_item = item.parentItem()
+child_items = item.childItems()
+
+# Set value
+item.setPos(x, y)
+item.setVisible(True)
+item.setEnabled(True)
+item.setSelected(True)
+item.setScale(factor)
+item.setRotation(angle)
+item.setOpacity(opacity)
+item.setZValue(z)
+item.setParentItem(parent)
+item.setToolTip("tooltip")
+item.setFlag(QGraphicsItem.ItemIsMovable)
+```
+
+### QGraphicsLineItem
+```python
+# Get value
+line = lineItem.line()
+pen = lineItem.pen()
+
+# Set value
+lineItem.setLine(x1, y1, x2, y2)
+lineItem.setLine(QLineF(x1, y1, x2, y2))
+lineItem.setPen(QPen(Qt.red, 2))
+```
+
+### QGraphicsRectItem
+```python
+# Get value
+rect = rectItem.rect()
+brush = rectItem.brush()
+pen = rectItem.pen()
+
+# Set value
+rectItem.setRect(x, y, w, h)
+rectItem.setRect(QRectF(x, y, w, h))
+rectItem.setBrush(QBrush(Qt.blue))
+rectItem.setPen(QPen(Qt.black, 1))
+```
+
+### QGraphicsEllipseItem
+```python
+# Get value
+rect = ellipseItem.rect()
+span_angle = ellipseItem.spanAngle()
+start_angle = ellipseItem.startAngle()
+
+# Set value
+ellipseItem.setRect(x, y, w, h)
+ellipseItem.setSpanAngle(angle)
+ellipseItem.setStartAngle(angle)
+ellipseItem.setBrush(QBrush(Qt.green))
+ellipseItem.setPen(QPen(Qt.black, 1))
+```
+
+### QGraphicsPolygonItem
+```python
+# Get value
+polygon = polygonItem.polygon()
+fill_rule = polygonItem.fillRule()
+
+# Set value
+polygonItem.setPolygon(QPolygonF([point1, point2, point3]))
+polygonItem.setFillRule(Qt.OddEvenFill)
+polygonItem.setBrush(QBrush(Qt.yellow))
+polygonItem.setPen(QPen(Qt.black, 1))
+```
+
+### QGraphicsTextItem
+```python
+# Connect to function
+textItem.linkActivated.connect(function)
+textItem.linkHovered.connect(function)
+
+# Get value
+text = textItem.toPlainText()
+html = textItem.toHtml()
+font = textItem.font()
+
+# Set value
+textItem.setPlainText("text")
+textItem.setHtml("<b>HTML</b>")
+textItem.setFont(QFont("Arial", 12))
+textItem.setDefaultTextColor(Qt.black)
+textItem.setTextWidth(width)
+```
+
+### QGraphicsPixmapItem
+```python
+# Get value
+pixmap = pixmapItem.pixmap()
+offset = pixmapItem.offset()
+transformation_mode = pixmapItem.transformationMode()
+
+# Set value
+pixmapItem.setPixmap(QPixmap("image.png"))
+pixmapItem.setOffset(x, y)
+pixmapItem.setTransformationMode(Qt.SmoothTransformation)
+```
+
+### QGraphicsProxyWidget
+```python
+# Connect to function
+proxyWidget.visibleChanged.connect(function)
+
+# Get value
+widget = proxyWidget.widget()
+geometry = proxyWidget.geometry()
+
+# Set value
+proxyWidget.setWidget(widget)
+proxyWidget.setGeometry(x, y, w, h)
+```
+
+## System Tray
+
+### QSystemTrayIcon
+```python
+# Connect to function
+trayIcon.activated.connect(function)
+trayIcon.messageClicked.connect(function)
+
+# Get value
+icon = trayIcon.icon()
+tool_tip = trayIcon.toolTip()
+is_visible = trayIcon.isVisible()
+
+# Set value
+trayIcon.setIcon(QIcon("icon.png"))
+trayIcon.setToolTip("Tooltip")
+trayIcon.setContextMenu(menu)
+trayIcon.show()
+trayIcon.hide()
+trayIcon.showMessage("Title", "Message", QSystemTrayIcon.Information, 3000)
+
+# Check if supported
+is_supported = QSystemTrayIcon.isSystemTrayAvailable()
+```
+
+## Clipboard
+
+### QClipboard
+```python
+# Connect to function
+clipboard.dataChanged.connect(function)
+clipboard.selectionChanged.connect(function)
+clipboard.findBufferChanged.connect(function)
+
+# Get value
+clipboard = QApplication.clipboard()
+text = clipboard.text()
+pixmap = clipboard.pixmap()
+mime_data = clipboard.mimeData()
+
+# Set value
+clipboard.setText("text")
+clipboard.setPixmap(pixmap)
+clipboard.setMimeData(mime_data)
+clipboard.clear()
+```
+
+## Drag and Drop
+
+### QDrag
+```python
+# Get value
+mime_data = drag.mimeData()
+pixmap = drag.pixmap()
+hot_spot = drag.hotSpot()
+source = drag.source()
+
+# Set value
+drag = QDrag(widget)
+drag.setMimeData(mime_data)
+drag.setPixmap(pixmap)
+drag.setHotSpot(point)
+result = drag.exec_(Qt.CopyAction | Qt.MoveAction)
+```
+
+### QMimeData
+```python
+# Get value
+has_text = mimeData.hasText()
+has_html = mimeData.hasHtml()
+has_urls = mimeData.hasUrls()
+has_image = mimeData.hasImage()
+has_color = mimeData.hasColor()
+text = mimeData.text()
+html = mimeData.html()
+urls = mimeData.urls()
+image = mimeData.imageData()
+color = mimeData.colorData()
+formats = mimeData.formats()
+
+# Set value
+mimeData = QMimeData()
+mimeData.setText("text")
+mimeData.setHtml("<b>HTML</b>")
+mimeData.setUrls([QUrl("file:///path")])
+mimeData.setImageData(image)
+mimeData.setColorData(color)
+mimeData.setData("application/custom", data)
+```
+
+## Timers
+
+### QTimer
+```python
+# Connect to function
+timer.timeout.connect(function)
+
+# Get value
+interval = timer.interval()
+is_active = timer.isActive()
+is_single_shot = timer.isSingleShot()
+remaining_time = timer.remainingTime()
+
+# Set value
+timer = QTimer()
+timer.setInterval(1000)  # milliseconds
+timer.setSingleShot(True)
+timer.start(1000)
+timer.start()  # Uses interval
+timer.stop()
+
+# Static single shot
+QTimer.singleShot(1000, function)
+```
+
+## Models (Advanced)
+
+### QStandardItemModel
+```python
+# Connect to function
+model.itemChanged.connect(function)
+model.dataChanged.connect(function)
+model.rowsInserted.connect(function)
+model.rowsRemoved.connect(function)
+model.columnsInserted.connect(function)
+model.columnsRemoved.connect(function)
+
+# Get value
+row_count = model.rowCount()
+column_count = model.columnCount()
+item = model.item(row, column)
+data = model.data(index, role)
+
+# Set value
+model.setRowCount(rows)
+model.setColumnCount(columns)
+model.setItem(row, column, QStandardItem("text"))
+model.setData(index, value, role)
+model.setHorizontalHeaderLabels(["Col1", "Col2"])
+model.setVerticalHeaderLabels(["Row1", "Row2"])
+model.insertRow(row)
+model.removeRow(row)
+model.clear()
+```
+
+### QFileSystemModel
+```python
+# Connect to function
+model.directoryLoaded.connect(function)
+model.fileRenamed.connect(function)
+model.rootPathChanged.connect(function)
+
+# Get value
+file_path = model.filePath(index)
+file_name = model.fileName(index)
+file_info = model.fileInfo(index)
+is_dir = model.isDir(index)
+root_path = model.rootPath()
+
+# Set value
+model.setRootPath("/path")
+model.setNameFilters(["*.txt", "*.pdf"])
+model.setNameFilterDisables(False)
+model.setReadOnly(True)
+```
+
+### QStringListModel
+```python
+# Connect to function
+model.dataChanged.connect(function)
+
+# Get value
+string_list = model.stringList()
+row_count = model.rowCount()
+
+# Set value
+model.setStringList(["Item1", "Item2", "Item3"])
+model.insertRows(row, count)
+model.removeRows(row, count)
+```
+
+### QSortFilterProxyModel
+```python
+# Connect to function
+proxyModel.sourceModelChanged.connect(function)
+
+# Get value
+source_model = proxyModel.sourceModel()
+source_index = proxyModel.mapToSource(proxy_index)
+proxy_index = proxyModel.mapFromSource(source_index)
+filter_regexp = proxyModel.filterRegExp()
+
+# Set value
+proxyModel.setSourceModel(model)
+proxyModel.setFilterRegExp("pattern")
+proxyModel.setFilterKeyColumn(column)
+proxyModel.setFilterCaseSensitivity(Qt.CaseInsensitive)
+proxyModel.setFilterRole(Qt.DisplayRole)
+proxyModel.setSortRole(Qt.DisplayRole)
+proxyModel.sort(column, Qt.AscendingOrder)
+proxyModel.invalidate()
+```
+
+## Validators
+
+### QIntValidator
+```python
+# Get value
+bottom = validator.bottom()
+top = validator.top()
+
+# Set value
+validator = QIntValidator(0, 100)
+validator.setBottom(0)
+validator.setTop(100)
+validator.setRange(0, 100)
+lineEdit.setValidator(validator)
+
+# Validate
+state, text, pos = validator.validate(text, pos)
+```
+
+### QDoubleValidator
+```python
+# Get value
+bottom = validator.bottom()
+top = validator.top()
+decimals = validator.decimals()
+
+# Set value
+validator = QDoubleValidator(0.0, 100.0, 2)
+validator.setBottom(0.0)
+validator.setTop(100.0)
+validator.setDecimals(2)
+validator.setRange(0.0, 100.0, 2)
+validator.setNotation(QDoubleValidator.StandardNotation)
+lineEdit.setValidator(validator)
+
+# Validate
+state, text, pos = validator.validate(text, pos)
+```
+
+### QRegExpValidator
+```python
+# Get value
+regexp = validator.regExp()
+
+# Set value
+validator = QRegExpValidator(QRegExp("[A-Za-z]+"))
+validator.setRegExp(QRegExp("[0-9]+"))
+lineEdit.setValidator(validator)
+
+# Validate
+state, text, pos = validator.validate(text, pos)
+```
+
+### QRegularExpressionValidator
+```python
+# Get value
+regexp = validator.regularExpression()
+
+# Set value
+validator = QRegularExpressionValidator(QRegularExpression("[A-Za-z]+"))
+validator.setRegularExpression(QRegularExpression("[0-9]+"))
+lineEdit.setValidator(validator)
+
+# Validate
+state, text, pos = validator.validate(text, pos)
+```
+
+## Completer
+
+### QCompleter
+```python
+# Connect to function
+completer.activated.connect(function)
+completer.highlighted.connect(function)
+
+# Get value
+model = completer.model()
+completion_prefix = completer.completionPrefix()
+current_completion = completer.currentCompletion()
+
+# Set value
+completer = QCompleter(["Apple", "Banana", "Cherry"])
+completer.setModel(model)
+completer.setCaseSensitivity(Qt.CaseInsensitive)
+completer.setFilterMode(Qt.MatchContains)
+completer.setCompletionMode(QCompleter.PopupCompletion)
+completer.setMaxVisibleItems(10)
+lineEdit.setCompleter(completer)
+```
+
+## Multimedia Widgets
+
+### QMediaPlayer
+```python
+# Connect to function
+mediaPlayer.stateChanged.connect(function)
+mediaPlayer.mediaStatusChanged.connect(function)
+mediaPlayer.durationChanged.connect(function)
+mediaPlayer.positionChanged.connect(function)
+mediaPlayer.volumeChanged.connect(function)
+mediaPlayer.mutedChanged.connect(function)
+mediaPlayer.error.connect(function)
+
+# Get value
+state = mediaPlayer.state()
+media_status = mediaPlayer.mediaStatus()
+duration = mediaPlayer.duration()
+position = mediaPlayer.position()
+volume = mediaPlayer.volume()
+is_muted = mediaPlayer.isMuted()
+
+# Set value
+mediaPlayer.setMedia(QMediaContent(QUrl.fromLocalFile("file.mp3")))
+mediaPlayer.setVolume(50)
+mediaPlayer.setMuted(True)
+mediaPlayer.setPosition(1000)
+mediaPlayer.play()
+mediaPlayer.pause()
+mediaPlayer.stop()
+```
+
+### QVideoWidget
+```python
+# Get value
+brightness = videoWidget.brightness()
+contrast = videoWidget.contrast()
+hue = videoWidget.hue()
+saturation = videoWidget.saturation()
+
+# Set value
+videoWidget.setBrightness(50)
+videoWidget.setContrast(50)
+videoWidget.setHue(0)
+videoWidget.setSaturation(50)
+videoWidget.setFullScreen(True)
+mediaPlayer.setVideoOutput(videoWidget)
+
+# Mouse events
+videoWidget.enterEvent = lambda event: function()
+videoWidget.leaveEvent = lambda event: function()
+```
+
+### QCamera
+```python
+# Connect to function
+camera.statusChanged.connect(function)
+camera.stateChanged.connect(function)
+camera.errorOccurred.connect(function)
+
+# Get value
+state = camera.state()
+status = camera.status()
+
+# Set value
+camera.setViewfinder(viewfinder)
+camera.setCaptureMode(QCamera.CaptureStillImage)
+camera.start()
+camera.stop()
+```
+
+### QCameraViewfinder
+```python
+# Set value
+viewfinder = QCameraViewfinder()
+camera.setViewfinder(viewfinder)
+
+# Mouse events
+viewfinder.enterEvent = lambda event: function()
+viewfinder.leaveEvent = lambda event: function()
+```
+
+## Print Support
+
+### QPrintDialog
+```python
+# Get value
+printer = printDialog.printer()
+
+# Set value
+printDialog = QPrintDialog(printer, parent)
+printDialog.setOptions(QPrintDialog.PrintToFile)
+result = printDialog.exec_()
+```
+
+### QPrintPreviewDialog
+```python
+# Connect to function
+previewDialog.paintRequested.connect(function)
+
+# Set value
+previewDialog = QPrintPreviewDialog(printer, parent)
+result = previewDialog.exec_()
+```
+
+### QPageSetupDialog
+```python
+# Get value
+printer = pageSetupDialog.printer()
+
+# Set value
+pageSetupDialog = QPageSetupDialog(printer, parent)
+result = pageSetupDialog.exec_()
+```
+
+## Data Widgets
+
+### QDataWidgetMapper
+```python
+# Connect to function
+mapper.currentIndexChanged.connect(function)
+
+# Get value
+current_index = mapper.currentIndex()
+model = mapper.model()
+
+# Set value
+mapper.setModel(model)
+mapper.addMapping(widget, section)
+mapper.setCurrentIndex(0)
+mapper.toFirst()
+mapper.toLast()
+mapper.toNext()
+mapper.toPrevious()
+mapper.submit()
+mapper.revert()
+```
+
+## Additional Input Widgets
+
+### QDial (Advanced)
+```python
+# Get value
+notches_visible = dial.notchesVisible()
+wrapping = dial.wrapping()
+notch_target = dial.notchTarget()
+
+# Set value
+dial.setNotchesVisible(True)
+dial.setWrapping(True)
+dial.setNotchTarget(3.7)
+```
+
+### QAbstractSlider (Base class properties)
+```python
+# Get value
+has_tracking = slider.hasTracking()
+is_slider_down = slider.isSliderDown()
+slider_position = slider.sliderPosition()
+inverted_appearance = slider.invertedAppearance()
+inverted_controls = slider.invertedControls()
+
+# Set value
+slider.setTracking(True)
+slider.setSliderPosition(50)
+slider.setInvertedAppearance(True)
+slider.setInvertedControls(True)
+slider.triggerAction(QAbstractSlider.SliderPageStepAdd)
+```
+
+## Accessibility
+
+### QAccessibleWidget
+```python
+# Set value
+widget.setAccessibleName("name")
+widget.setAccessibleDescription("description")
+
+# Get value
+name = widget.accessibleName()
+description = widget.accessibleDescription()
+```
+
+## Window Types
+
+### QSplashScreen
+```python
+# Connect to function
+splashScreen.messageChanged.connect(function)
+
+# Get value
+pixmap = splashScreen.pixmap()
+
+# Set value
+splashScreen = QSplashScreen(QPixmap("splash.png"))
+splashScreen.show()
+splashScreen.showMessage("Loading...", Qt.AlignBottom, Qt.white)
+splashScreen.finish(mainWindow)
+splashScreen.close()
+
+# Mouse events
+splashScreen.enterEvent = lambda event: function()
+splashScreen.leaveEvent = lambda event: function()
+```
+
+### QDesktopWidget (Deprecated but still used)
+```python
+# Get value
+desktop = QApplication.desktop()
+screen_count = desktop.screenCount()
+primary_screen = desktop.primaryScreen()
+screen_geometry = desktop.screenGeometry(screen)
+available_geometry = desktop.availableGeometry(screen)
+screen_number = desktop.screenNumber(widget)
+
+# Connect to function
+desktop.resized.connect(function)
+desktop.workAreaResized.connect(function)
+desktop.screenCountChanged.connect(function)
+```
+
+### QScreen (Modern)
+```python
+# Get value
+screen = QApplication.primaryScreen()
+geometry = screen.geometry()
+available_geometry = screen.availableGeometry()
+size = screen.size()
+physical_size = screen.physicalSize()
+dpi = screen.logicalDotsPerInch()
+device_pixel_ratio = screen.devicePixelRatio()
+orientation = screen.orientation()
+
+# Connect to function
+screen.geometryChanged.connect(function)
+screen.physicalSizeChanged.connect(function)
+screen.orientationChanged.connect(function)
+screen.refreshRateChanged.connect(function)
+```
+
+## Advanced Event Handling
+
+### QShortcut
+```python
+# Connect to function
+shortcut.activated.connect(function)
+shortcut.activatedAmbiguously.connect(function)
+
+# Get value
+key = shortcut.key()
+is_enabled = shortcut.isEnabled()
+
+# Set value
+shortcut = QShortcut(QKeySequence("Ctrl+S"), widget)
+shortcut.setKey(QKeySequence("Ctrl+N"))
+shortcut.setEnabled(True)
+shortcut.setContext(Qt.WindowShortcut)
+shortcut.setAutoRepeat(True)
+```
+
+### QGesture
+```python
+# Get value
+gesture_type = gesture.gestureType()
+state = gesture.state()
+hot_spot = gesture.hotSpot()
+
+# Set value in widget
+widget.grabGesture(Qt.PanGesture)
+widget.grabGesture(Qt.PinchGesture)
+widget.grabGesture(Qt.SwipeGesture)
+widget.grabGesture(Qt.TapGesture)
+widget.grabGesture(Qt.TapAndHoldGesture)
+
+# Handle in event
+def event(self, event):
+    if event.type() == QEvent.Gesture:
+        return self.gestureEvent(event)
+    return super().event(event)
+```
+
+## Process and Thread
+
+### QProcess
+```python
+# Connect to function
+process.started.connect(function)
+process.finished.connect(function)
+process.errorOccurred.connect(function)
+process.readyReadStandardOutput.connect(function)
+process.readyReadStandardError.connect(function)
+process.stateChanged.connect(function)
+
+# Get value
+state = process.state()
+exit_code = process.exitCode()
+exit_status = process.exitStatus()
+output = process.readAllStandardOutput()
+error = process.readAllStandardError()
+
+# Set value
+process.start("program", ["arg1", "arg2"])
+process.startDetached("program", ["arg1", "arg2"])
+process.write(data)
+process.closeWriteChannel()
+process.terminate()
+process.kill()
+process.waitForStarted()
+process.waitForFinished()
+```
+
+### QThread
+```python
+# Connect to function
+thread.started.connect(function)
+thread.finished.connect(function)
+
+# Get value
+is_running = thread.isRunning()
+is_finished = thread.isFinished()
+priority = thread.priority()
+
+# Set value
+thread.start()
+thread.start(QThread.HighPriority)
+thread.quit()
+thread.terminate()
+thread.wait()
+thread.setPriority(QThread.NormalPriority)
+
+# Static methods
+QThread.sleep(seconds)
+QThread.msleep(milliseconds)
+QThread.usleep(microseconds)
+current_thread = QThread.currentThread()
+```
+
+## Application Level
+
+### QApplication
+```python
+# Connect to function
+app.aboutToQuit.connect(function)
+app.focusChanged.connect(function)
+app.applicationStateChanged.connect(function)
+
+# Get value
+active_window = app.activeWindow()
+all_widgets = app.allWidgets()
+top_level_widgets = app.topLevelWidgets()
+desktop = app.desktop()
+clipboard = app.clipboard()
+font = app.font()
+palette = app.palette()
+style = app.style()
+
+# Set value
+app.setApplicationName("MyApp")
+app.setApplicationVersion("1.0")
+app.setOrganizationName("MyOrg")
+app.setWindowIcon(QIcon("icon.png"))
+app.setFont(QFont("Arial", 10))
+app.setPalette(palette)
+app.setStyle("Fusion")
+app.setStyleSheet("QWidget { background-color: white; }")
+app.quit()
+app.exit(0)
+
+# Static methods
+QApplication.processEvents()
+QApplication.setOverrideCursor(Qt.WaitCursor)
+QApplication.restoreOverrideCursor()
+```
+
+## Universal Mouse and Keyboard Events
+
+All widgets support these event overrides:
+
+```python
+# Mouse events
+widget.mousePressEvent = lambda event: function(event)
+widget.mouseReleaseEvent = lambda event: function(event)
+widget.mouseMoveEvent = lambda event: function(event)
+widget.mouseDoubleClickEvent = lambda event: function(event)
+widget.wheelEvent = lambda event: function(event)
+
+# Get mouse event properties
+event.button()  # Qt.LeftButton, Qt.RightButton, Qt.MiddleButton
+event.buttons()  # Current buttons pressed
+event.pos()  # Position relative to widget
+event.globalPos()  # Screen position
+event.x(), event.y()
+event.modifiers()  # Qt.ControlModifier, Qt.ShiftModifier, etc
+
+# Hover events
+widget.enterEvent = lambda event: function(event)
+widget.leaveEvent = lambda event: function(event)
+
+# Keyboard events
+widget.keyPressEvent = lambda event: function(event)
+widget.keyReleaseEvent = lambda event: function(event)
+
+# Get keyboard event properties
+event.key()  # Qt.Key_A, Qt.Key_Return, etc
+event.text()  # Text representation
+event.modifiers()  # Qt.ControlModifier, Qt.ShiftModifier, etc
+event.isAutoRepeat()
+
+# Focus events
+widget.focusInEvent = lambda event: function(event)
+widget.focusOutEvent = lambda event: function(event)
+
+# Change events
+widget.changeEvent = lambda event: function(event)
+# Check event.type(): QEvent.EnabledChange, QEvent.FontChange, etc
+
+# Close event
+widget.closeEvent = lambda event: function(event)
+event.accept()  # Allow close
+event.ignore()  # Prevent close
+
+# Show/Hide events
+widget.showEvent = lambda event: function(event)
+widget.hideEvent = lambda event: function(event)
+
+# Drag and drop events
+widget.dragEnterEvent = lambda event: function(event)
+widget.dragMoveEvent = lambda event: function(event)
+widget.dragLeaveEvent = lambda event: function(event)
+widget.dropEvent = lambda event: function(event)
+
+# Enable drag and drop
+widget.setAcceptDrops(True)
+
+# Get drag event properties
+event.mimeData()
+event.pos()
+event.proposedAction()
+event.acceptProposedAction()
+event.setDropAction(Qt.CopyAction)
+
+# Paint event
+widget.paintEvent = lambda event: function(event)
+
+# Resize event
+widget.resizeEvent = lambda event: function(event)
+event.size()  # New size
+event.oldSize()  # Previous size
+
+# Move event
+widget.moveEvent = lambda event: function(event)
+event.pos()  # New position
+event.oldPos()  # Previous position
+
+# Context menu
+widget.contextMenuEvent = lambda event: function(event)
+event.pos()
+event.globalPos()
+
+# Event filter
+widget.eventFilter = lambda obj, event: function(obj, event)
+
+# Input method events (for complex text input)
+widget.inputMethodEvent = lambda event: function(event)
+
+# Tablet events (for graphics tablets)
+widget.tabletEvent = lambda event: function(event)
+
+# Action events (when actions added/removed)
+widget.actionEvent = lambda event: function(event)
+```
+
+## Event Filter (Advanced)
+
+Install event filter on any widget to intercept all events:
+
+```python
+class EventFilter(QObject):
+    def eventFilter(self, obj, event):
+        if event.type() == QEvent.Enter:
+            print(f"Mouse entered {obj}")
+        elif event.type() == QEvent.Leave:
+            print(f"Mouse left {obj}")
+        elif event.type() == QEvent.MouseButtonPress:
+            print(f"Mouse pressed at {event.pos()}")
+        elif event.type() == QEvent.KeyPress:
+            print(f"Key pressed: {event.key()}")
+        return super().eventFilter(obj, event)
+
+# Install filter
+event_filter = EventFilter()
+widget.installEventFilter(event_filter)
+
+# Remove filter
+widget.removeEventFilter(event_filter)
+```
+
+## Common Event Types
+
+```python
+# Mouse events
+QEvent.MouseButtonPress
+QEvent.MouseButtonRelease
+QEvent.MouseButtonDblClick
+QEvent.MouseMove
+QEvent.Enter
+QEvent.Leave
+QEvent.Wheel
+
+# Keyboard events
+QEvent.KeyPress
+QEvent.KeyRelease
+QEvent.ShortcutOverride
+
+# Focus events
+QEvent.FocusIn
+QEvent.FocusOut
+QEvent.FocusAboutToChange
+
+# Widget events
+QEvent.Close
+QEvent.Show
+QEvent.Hide
+QEvent.Resize
+QEvent.Move
+QEvent.Paint
+QEvent.ShowToParent
+QEvent.HideToParent
+
+# Window events
+QEvent.WindowActivate
+QEvent.WindowDeactivate
+QEvent.WindowStateChange
+QEvent.WindowTitleChange
+QEvent.WindowIconChange
+
+# Drag and drop events
+QEvent.DragEnter
+QEvent.DragMove
+QEvent.DragLeave
+QEvent.Drop
+
+# Other events
+QEvent.Timer
+QEvent.ToolTip
+QEvent.ContextMenu
+QEvent.HoverEnter
+QEvent.HoverLeave
+QEvent.HoverMove
+QEvent.Gesture
+QEvent.TabletPress
+QEvent.TabletMove
+QEvent.TabletRelease
+QEvent.LayoutRequest
+QEvent.UpdateRequest
+QEvent.EnabledChange
+QEvent.FontChange
+QEvent.StyleChange
+QEvent.PaletteChange
+QEvent.LanguageChange
+QEvent.LocaleChange
+QEvent.StatusTip
+QEvent.WhatsThis
+```
+
+## Signal and Slot Connection Patterns
+
+```python
+# Basic connection
+widget.signal.connect(function)
+
+# Lambda connection with parameters
+widget.signal.connect(lambda: function(param))
+widget.signal.connect(lambda x: function(x, extra_param))
+
+# Multiple connections to same signal
+widget.signal.connect(function1)
+widget.signal.connect(function2)
+
+# Disconnect
+widget.signal.disconnect(function)
+widget.signal.disconnect()  # Disconnect all
+
+# Connect with Qt.ConnectionType
+widget.signal.connect(function, Qt.QueuedConnection)
+widget.signal.connect(function, Qt.DirectConnection)
+widget.signal.connect(function, Qt.AutoConnection)
+
+# Emit custom signals
+class MyWidget(QWidget):
+    mySignal = pyqtSignal(str)
+    
+    def some_method(self):
+        self.mySignal.emit("value")
+
+# Block signals temporarily
+widget.blockSignals(True)
+widget.setValue(10)  # Won't emit signals
+widget.blockSignals(False)
+
+# Check if signals are blocked
+is_blocked = widget.signalsBlocked()
+```
+
+## Custom Widget Template
+
+```python
+from PyQt5.QtWidgets import QWidget
+from PyQt5.QtCore import pyqtSignal, Qt
+from PyQt5.QtGui import QPainter, QColor
+
+class CustomWidget(QWidget):
+    # Custom signals
+    valueChanged = pyqtSignal(int)
+    clicked = pyqtSignal()
+    
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._value = 0
+        self.setMouseTracking(True)  # Enable mouse move events
+    
+    # Property getter/setter
+    def value(self):
+        return self._value
+    
+    def setValue(self, value):
+        if self._value != value:
+            self._value = value
+            self.update()  # Trigger repaint
+            self.valueChanged.emit(value)
+    
+    # Mouse events
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self.clicked.emit()
+        super().mousePressEvent(event)
+    
+    def mouseReleaseEvent(self, event):
+        super().mouseReleaseEvent(event)
+    
+    def mouseMoveEvent(self, event):
+        super().mouseMoveEvent(event)
+    
+    def enterEvent(self, event):
+        # Mouse entered widget
+        super().enterEvent(event)
+    
+    def leaveEvent(self, event):
+        # Mouse left widget
+        super().leaveEvent(event)
+    
+    # Keyboard events
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key_Up:
+            self.setValue(self._value + 1)
+        elif event.key() == Qt.Key_Down:
+            self.setValue(self._value - 1)
+        else:
+            super().keyPressEvent(event)
+    
+    # Paint event
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.fillRect(self.rect(), QColor(200, 200, 200))
+        # Custom drawing here
+    
+    # Size hint
+    def sizeHint(self):
+        return QSize(200, 100)
+    
+    def minimumSizeHint(self):
+        return QSize(100, 50)
+```
+
+## Complete Example Usage
+
+```python
+from PyQt5.QtWidgets import *
+from PyQt5.QtCore import *
+from PyQt5.QtGui import *
+import sys
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.initUI()
+    
+    def initUI(self):
+        # Create widgets
+        button = QPushButton("Click Me")
+        lineEdit = QLineEdit()
+        spinBox = QSpinBox()
+        slider = QSlider(Qt.Horizontal)
+        checkBox = QCheckBox("Enable")
+        comboBox = QComboBox()
+        
+        # Connect signals
+        button.clicked.connect(self.on_button_clicked)
+        lineEdit.textChanged.connect(self.on_text_changed)
+        spinBox.valueChanged.connect(self.on_value_changed)
+        slider.valueChanged.connect(self.on_slider_moved)
+        checkBox.stateChanged.connect(self.on_checkbox_changed)
+        comboBox.currentIndexChanged.connect(self.on_combo_changed)
+        
+        # Add hover events
+        button.enterEvent = lambda e: print("Mouse entered button")
+        button.leaveEvent = lambda e: print("Mouse left button")
+        
+        # Setup layout
+        layout = QVBoxLayout()
+        layout.addWidget(button)
+        layout.addWidget(lineEdit)
+        layout.addWidget(spinBox)
+        layout.addWidget(slider)
+        layout.addWidget(checkBox)
+        layout.addWidget(comboBox)
+        
+        container = QWidget()
+        container.setLayout(layout)
+        self.setCentralWidget(container)
+        
+        self.setWindowTitle("PyQt5 Complete Example")
+        self.show()
+    
+    def on_button_clicked(self):
+        print("Button clicked!")
+    
+    def on_text_changed(self, text):
+        print(f"Text changed: {text}")
+    
+    def on_value_changed(self, value):
+        print(f"SpinBox value: {value}")
+    
+    def on_slider_moved(self, value):
+        print(f"Slider value: {value}")
+    
+    def on_checkbox_changed(self, state):
+        print(f"CheckBox state: {state}")
+    
+    def on_combo_changed(self, index):
+        print(f"ComboBox index: {index}")
+
+if __name__ == '__main__':
+    app = QApplication(sys.argv)
+    window = MainWindow()
+    sys.exit(app.exec_())
+```

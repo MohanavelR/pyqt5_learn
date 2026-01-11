@@ -1,0 +1,26 @@
+button + function = button.clicked.connect()
+radio+ function= radio.toggled.connect()
+checkbox + function=checkBox.stateChanged.connect()
+listWidget.clicked.connect(self.item_selected)
+previewDialog.paintRequested.connect(function)
+
+exit_action.triggered.connect(self.close_window) for menu actions
+# get value
+
+LineEdit = LineEdit.text()
+
+radio= self.sender()
+checkBox = checkBox.text()
+spinbox=spinbox.value()
+calender.selectedDate(),selectedDate.toPyDate()
+item=self.comboBox.currentText()
+ get_value=dial.value()
+ slider.value()
+
+
+# on change
+dial.valueChanged.connect(dial_changed)
+spinbox.valueChanged.connect(function)
+calender.selectionChanged.connect(function)
+comboBox.currentTextChanged.connect(self.item_selected)
+slider.valueChanged.connect()

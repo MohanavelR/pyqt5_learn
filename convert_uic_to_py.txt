@@ -1,0 +1,1 @@
+pyuic5 env/bin/button.ui -o button.py -x

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Button</class>
+ <widget class="QWidget" name="Button">
+  <property name="windowModality">
+   <enum>Qt::NonModal</enum>
+  </property>
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>608</width>
+    <height>300</height>
+   </rect>
+  </property>
+  <property name="cursor">
+   <cursorShape>ArrowCursor</cursorShape>
+  </property>
+  <property name="windowTitle">
+   <string>Window</string>
+  </property>
+  <property name="windowIcon">
+   <iconset>
+    <normaloff>../../../../../home/mohan/Downloads/ChatGPT Image Jan 2, 2026, 07_52_26 AM.png</normaloff>../../../../../home/mohan/Downloads/ChatGPT Image Jan 2, 2026, 07_52_26 AM.png</iconset>
+  </property>
+  <property name="autoFillBackground">
+   <bool>true</bool>
+  </property>
+  <widget class="QPushButton" name="pushButton">
+   <property name="geometry">
+    <rect>
+     <x>40</x>
+     <y>30</y>
+     <width>471</width>
+     <height>33</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">color: rgb(210, 255, 60);
+background-color: rgb(76, 52, 255);</string>
+   </property>
+   <property name="text">
+    <string>Click Me</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
